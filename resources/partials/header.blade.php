@@ -1,6 +1,6 @@
 <header class="main-header">
     <div class="header-content container">
-        <div class="logo">{{ config('store.name_main') }} <span style="color: var(--color-dark)">{{ config('store.name_suffix') }}</span></div>
+        <div class="logo">زاد <span style="color: var(--color-dark)">للأثاث</span></div>
         
         <nav class="main-nav">
             <ul>

@@ -1,164 +1,57 @@
 @extends('layouts.master')
 
-@push('styles')
-<style>
-    /* التخطيط الأساسي (Desktop) */
-    .contact-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
-        margin-top: 30px;
-    }
-    .info-panel, .social-box {
-        background: #fff;
-        padding: 30px;
-        border-radius: 15px;
-        border: 1px solid #eee;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.02);
-    }
-    .info-item {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 20px;
-        align-items: center;
-    }
-    .info-item i {
-        font-size: 1.2rem;
-        color: var(--color-gold);
-        width: 30px;
-    }
-    .social-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 12px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-        color: #fff;
-        transition: 0.3s;
-    }
-    .btn-whatsapp { background: #25D366; }
-    .btn-facebook { background: #1877F2; }
-    .btn-tiktok { background: #000000; }
-    
-    .map-container {
-        height: 400px;
-        border-radius: 15px;
-        overflow: hidden;
-        margin-top: 40px;
-        border: 1px solid #eee;
-    }
+@php $waLink = 'https://wa.me/' . config('store.whatsapp'); @endphp
 
-    /* --- تعديلات الموبايل --- */
-    @media (max-width: 768px) {
-        .page-header-section h1 {
-            font-size: 1.8rem !important; /* تصغير العنوان الضخم */
-        }
-        .page-header-section p {
-            font-size: 0.9rem !important;
-            padding: 0 15px;
-        }
-        
-        .contact-grid {
-            grid-template-columns: 1fr !important; /* تحويل الشبكة لعمود واحد */
-            gap: 20px !important;
-        }
-
-        .info-panel, .social-box {
-            padding: 20px !important; /* تقليل الحشو الداخلي */
-        }
-
-        .info-item h4 {
-            font-size: 0.95rem !important;
-        }
-
-        .info-item p {
-            font-size: 0.85rem !important;
-        }
-
-        .map-container {
-            height: 300px !important; /* تقليل ارتفاع الخريطة */
-            margin-top: 25px !important;
-        }
-
-        .social-btn {
-            font-size: 0.9rem !important;
-            padding: 10px !important;
-        }
-    }
-</style>
-@endpush
+@section('title', 'تواصل معنا')
 
 @section('content')
-<div class="page-header-section" style="background: var(--color-bg); padding: 30px 0; text-align: center;">
+<section class="page-hero">
     <div class="container">
-        <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 10px;">تواصل معنا</h1>
-        <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">
-            نحن هنا لمساعدتك في تحويل منزلك إلى لوحة فنية. تواصل معنا لأي استفسار حول منتجاتنا أو خدماتنا.
-        </p>
-        <div style="width: 60px; height: 3px; background: var(--color-gold); margin: 20px auto;"></div>
+        <nav class="crumbs" aria-label="مسار الصفحة">
+            <a href="{{ route('home') }}">الرئيسية</a><i class="fa-solid fa-chevron-left"></i><span>تواصل معنا</span>
+        </nav>
+        <h1>يسعدنا نسمع منك</h1>
+        <p>عندك سؤال عن منتج، مقاس، أو طلب؟ إحنا موجودين.</p>
     </div>
-</div>
+</section>
 
-<div class="container" style="margin-bottom: 60px;">
+<div class="container">
     <div class="contact-grid">
-        
-        <div class="info-panel">
-            <h3 style="margin-bottom: 25px; border-right: 4px solid var(--color-gold); padding-right: 15px;">بيانات التواصل</h3>
-            
-            <div class="info-item">
-                <i class="fas fa-map-marker-alt"></i>
-                <div>
-                    <h4 style="font-size: 1rem;">المعرض الرئيسي</h4>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">{{ config('store.address') }}</p>
-                </div>
+        <div class="contact-cards">
+            <a href="{{ $waLink }}" target="_blank" rel="noopener" class="c-card" data-reveal>
+                <span class="c-card__icon c-card__icon--wa"><i class="fa-brands fa-whatsapp"></i></span>
+                <span><h3>واتساب</h3><p>أسرع طريقة للرد — ابعت سؤالك وهنرد عليك</p></span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <a href="tel:{{ config('store.phone_intl') }}" class="c-card" data-reveal>
+                <span class="c-card__icon"><i class="fa-solid fa-phone"></i></span>
+                <span><h3>اتصل بينا</h3><p dir="ltr" style="text-align: right;">{{ config('store.phone') }}</p></span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <a href="{{ config('store.map_link') }}" target="_blank" rel="noopener" class="c-card" data-reveal>
+                <span class="c-card__icon"><i class="fa-solid fa-location-dot"></i></span>
+                <span><h3>المعرض</h3><p>{{ config('store.address') }}</p></span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="c-card" data-reveal>
+                <span class="c-card__icon"><i class="fa-regular fa-clock"></i></span>
+                <span><h3>مواعيد العمل</h3><p>{{ config('store.working_hours') }}</p></span>
             </div>
-
-            <div class="info-item">
-                <i class="fas fa-phone-alt"></i>
-                <div>
-                    <h4 style="font-size: 1rem;">اتصل بنا</h4>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem; direction: ltr; text-align: right;"><a href="tel:{{ config('store.phone_intl') }}" style="color: inherit;">{{ config('store.phone') }}</a></p>
-                </div>
-            </div>
-
-           
-
-            <div class="info-item">
-                <i class="fas fa-clock"></i>
-                <div>
-                    <h4 style="font-size: 1rem;">مواعيد العمل</h4>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">{{ config('store.working_hours') }}</p>
-                </div>
+            <div class="socials-row" data-reveal>
+                <a href="{{ config('store.facebook') }}" target="_blank" rel="noopener" class="c-card" style="justify-content: center;">
+                    <span class="c-card__icon c-card__icon--fb" style="width: 40px; height: 40px;"><i class="fa-brands fa-facebook-f"></i></span><h3>فيسبوك</h3>
+                </a>
+                <a href="{{ config('store.tiktok') }}" target="_blank" rel="noopener" class="c-card" style="justify-content: center;">
+                    <span class="c-card__icon c-card__icon--tt" style="width: 40px; height: 40px;"><i class="fa-brands fa-tiktok"></i></span><h3>تيك توك</h3>
+                </a>
+                <a href="{{ $waLink }}" target="_blank" rel="noopener" class="c-card" style="justify-content: center;">
+                    <span class="c-card__icon c-card__icon--wa" style="width: 40px; height: 40px;"><i class="fa-brands fa-whatsapp"></i></span><h3>واتساب</h3>
+                </a>
             </div>
         </div>
-
-        <div class="social-box">
-            <h3 style="margin-bottom: 25px;">تواصل سريع</h3>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-                <a href="https://wa.me/{{ config('store.whatsapp') }}" target="_blank" rel="noopener" class="social-btn btn-whatsapp">
-                    <i class="fab fa-whatsapp"></i> تحدث معنا عبر واتساب
-                </a>
-                <a href="{{ config('store.facebook') }}" target="_blank" rel="noopener" class="social-btn btn-facebook">
-                    <i class="fab fa-facebook-f"></i> تابعنا على فيسبوك
-                </a>
-                <a href="{{ config('store.tiktok') }}" target="_blank" rel="noopener" class="social-btn btn-tiktok">
-                    <i class="fab fa-tiktok"></i> تابعنا على تيك توك
-                </a>
-            </div>
-            <p style="margin-top: 20px; font-size: 0.85rem; color: var(--color-text-muted);">
-                فريق الدعم الفني متاح للرد على رسائلكم خلال دقائق
-            </p>
+        <div class="map" data-reveal>
+            <iframe src="{{ config('store.map_embed') }}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="موقع المعرض على الخريطة"></iframe>
         </div>
-    </div>
-
-    <div class="map-container">
-        <iframe 
-            src="{{ config('store.map_embed') }}" 
-            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
-        </iframe>
     </div>
 </div>
 @endsection

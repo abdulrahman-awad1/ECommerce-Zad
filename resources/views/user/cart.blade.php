@@ -2,186 +2,70 @@
 
 @section('title', 'سلة التسوق')
 
-@push('styles')
-<style>
-    .cart-page-container { max-width: 1100px; margin: 40px auto; padding: 0 20px; font-family: 'Cairo', sans-serif; }
-    .section-title { border-right: 5px solid var(--color-gold); padding-right: 15px; margin-bottom: 30px; }
-    
-    /* تنسيق الجدول للكمبيوتر */
-    .cart-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-    .cart-table th { background: #f8f9fa; padding: 15px; text-align: right; color: #555; }
-    .cart-table td { padding: 15px; border-bottom: 1px solid #eee; vertical-align: middle; }
-    .product-img { width: 80px; height: 80px; border-radius: 8px; object-fit: cover; }
-    
-    .qty-stepper { display: flex; align-items: center; gap: 5px; background: #f1f1f1; border-radius: 5px; width: fit-content; }
-    .qty-stepper button { border: none; background: none; padding: 5px 12px; cursor: pointer; font-size: 1.2rem; }
-    .qty-stepper input { width: 40px; text-align: center; border: none; background: transparent; font-weight: bold; }
-
-    .cart-summary { margin-top: 30px; background: #fff; padding: 25px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-    .btn-checkout { background: var(--color-gold); color: #fff; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.3s; }
-    .btn-checkout:hover { background: #b08d4b; transform: translateY(-2px); }
-    .btn-remove { color: #e74c3c; border: none; background: none; cursor: pointer; font-size: 1.1rem; }
-
-    /* --- تعديلات الموبايل الجوهرية --- */
-    @media (max-width: 768px) {
-        .cart-table thead { display: none; } /* إخفاء رأس الجدول */
-        .cart-table, .cart-table tbody, .cart-table tr, .cart-table td { display: block; width: 100%; }
-        
-        .cart-table tr { margin-bottom: 20px; border: 1px solid #eee; border-radius: 12px; padding: 10px; position: relative; background: #fff; }
-        .cart-table td { border: none; padding: 8px 5px; text-align: center; }
-        
-        /* جعل الصورة والاسم في الأعلى */
-        .cart-table td:first-child { display: flex; justify-content: center; }
-        .product-img { width: 120px; height: 120px; }
-        
-        /* إظهار مسميات البيانات قبل القيم في الموبايل */
-        .cart-table td:nth-child(2) { font-size: 1.1rem; }
-        .cart-table td:nth-child(4):before { content: "السعر: "; color: #888; font-size: 0.8rem; }
-        .cart-table td:nth-child(5):before { content: "الإجمالي: "; color: #888; font-size: 0.8rem; font-weight: normal; }
-        .cart-table td.highlight { font-weight: bold; color: var(--color-gold); font-size: 1.1rem; }
-
-        .qty-stepper { margin: 0 auto; }
-        .cart-table td:last-child { 
-        position: static; /* يرجع لمكانه الطبيعي */
-        width: 100%; 
-        padding-top: 15px;
-        border-top: 1px solid #f5f5f5 !important; /* فاصل بسيط قبل زر الحذف */
-    }
-
-    /* 2. تحسين شكل الزر ليكون واضحاً وسهل الضغط */
-    .btn-remove {
-        background: #fff5f5 !important;
-        color: #e74c3c;
-        border: 1px solid #ffdada !important;
-        padding: 10px 20px !important;
-        border-radius: 8px !important;
-        width: 100%; 
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        font-size: 0.95rem;
-        cursor: pointer;
-    }
-
-    /* 3. إضافة النص بجانب الأيقونة */
-    .btn-remove:after {
-        content: "حذف من السلة";
-        font-family: 'Cairo', sans-serif;
-    }
-        
-        .cart-summary { flex-direction: column; gap: 15px; text-align: center; }
-        .btn-checkout { width: 100%; }
-    }
-</style>
-@endpush
-
 @section('content')
-<div class="cart-page-container">
+<section class="page-hero">
+    <div class="container">
+        <h1>سلة التسوق</h1>
+        @include('user.partials.checkout-steps', ['step' => 1])
+    </div>
+</section>
 
-    <h1 class="section-title">سلة التسوق</h1>
-
-    @if(session('success'))
-        <div style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-            <i class="fas fa-check-circle"></i> {{ session('success') }}
-        </div>
-    @endif
-
+<div class="container">
     @if($isEmpty)
-        <div style="text-align: center; padding: 60px 20px;">
-            <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #eee; margin-bottom: 20px;"></i>
-            <p style="color: #888; font-size: 1.2rem;">السلة فارغة حالياً</p>
-            <a href="{{ route('home') }}" class="btn-checkout" style="display: inline-block; margin-top: 15px;">ابدأ التسوق الآن</a>
+        <div class="empty-state" style="padding-block: 90px;">
+            <span class="empty-state__icon"><i class="fa-solid fa-bag-shopping"></i></span>
+            <h3>سلتك فاضية</h3>
+            <p>لسه مضفتش أي حاجة. تعالى اتفرج على التشكيلة.</p>
+            <a href="{{ route('all_rooms') }}" class="btn btn--gold btn--lg">ابدأ التسوق <i class="fa-solid fa-arrow-left"></i></a>
         </div>
     @else
-
-        <div class="cart-table-wrapper">
-            <table class="cart-table">
-                <thead>
-                    <tr>
-                        <th>الصورة</th>
-                        <th>المنتج</th>
-                        <th>الكمية</th>
-                        <th>السعر</th>
-                        <th>الإجمالي</th>
-                        <th></th>
-                    </tr>
-                </thead>
-
-                <tbody>
+        <div class="cart-layout">
+            <div class="card">
+                <h2 class="card__title"><i class="fa-solid fa-bag-shopping"></i> المنتجات ({{ $items->sum('quantity') }})</h2>
                 @foreach($items as $item)
-                    <tr>
-                        <td>
-                            <img src="{{ $item->room->images->first()->image_path
-                                ? asset('images/uploads/' . $item->room->images->first()->image_path)
-                                : asset('images/no-image.jpg') }}" class="product-img">
-                        </td>
-
-                        <td>
-                            <strong>{{ $item['room_name'] }}</strong>
-                        </td>
-
-                        <td>
-                            <form action="{{ route('cart.update') }}" method="POST" id="update-form-{{ $item['id'] }}">
+                    @continue(!$item->room)
+                    @php
+                        $img = $item->room->images->first();
+                        $src = $img ? asset('images/uploads/' . ltrim($img->image_path, '/')) : asset('images/logo-full.jpg');
+                    @endphp
+                    <div class="c-item">
+                        <a href="{{ route('show_room', $item->room->id) }}" class="c-item__img"><img src="{{ $src }}" alt="{{ $item->room->room_name }}" loading="lazy"></a>
+                        <div>
+                            <a href="{{ route('show_room', $item->room->id) }}" class="c-item__name">{{ $item->room->room_name }}</a>
+                            <div class="c-item__unit">{{ number_format($item->room->price) }} ج.م للقطعة</div>
+                            <form action="{{ route('cart.update') }}" method="POST" data-autosubmit data-no-lock>
                                 @csrf
-                                <input type="hidden" name="cart_id" value="{{ $item['id'] }}">
-
-                                <div class="qty-stepper">
-                                    <button type="button" onclick="autoStepQty({{ $item['id'] }}, -1)">−</button>
-                                    <input type="number" id="qty-{{ $item['id'] }}" name="quantity" value="{{ $item['quantity'] }}" readonly>
-                                    <button type="button" onclick="autoStepQty({{ $item['id'] }}, 1)">+</button>
+                                <input type="hidden" name="cart_id" value="{{ $item->id }}">
+                                <div class="qty qty--sm" aria-label="الكمية">
+                                    <button type="button" data-qty="1" aria-label="زيادة">+</button>
+                                    <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" max="20" readonly>
+                                    <button type="button" data-qty="-1" aria-label="تقليل">−</button>
                                 </div>
                             </form>
-                        </td>
-
-                        <td>{{ number_format($item->room->price) }} ج.م</td>
-
-                        <td class="highlight"> 
-                            {{ number_format($item->room->price * $item->quantity) }} ج.م
-                        </td>
-
-                        <td>
-    <form action="{{ route('cart.remove') }}" method="POST" style="margin: 0;">
-        @csrf
-        <input type="hidden" name="cart_id" value="{{ $item['id'] }}">
-        <button type="submit" class="btn-remove">
-            <i class="fas fa-trash-alt"></i>
-        </button>
-    </form>
-</td>
-                    </tr>
+                        </div>
+                        <div class="c-item__side">
+                            <span class="c-item__total">{{ number_format($item->room->price * $item->quantity) }} <small style="font-size: .7em; color: var(--muted);">ج.م</small></span>
+                            <form action="{{ route('cart.remove') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="cart_id" value="{{ $item->id }}">
+                                <button type="submit" class="btn btn--danger-soft btn--sm"><i class="fa-regular fa-trash-can"></i> حذف</button>
+                            </form>
+                        </div>
+                    </div>
                 @endforeach
-                </tbody>
-            </table>
-        </div>
-
-        <div class="cart-summary">
-            <div>
-                <span style="color: #888; margin-left: 10px;">الإجمالي الكلي:</span>
-                <strong style="font-size: 1.5rem; color: #333;">{{ number_format($total) }} ج.م</strong>
             </div>
 
-            <a href="{{ route('checkout.index') }}" class="btn-checkout">
-                إتمام الطلب <i class="fas fa-arrow-left" style="margin-right: 8px; font-size: 0.8rem;"></i>
-            </a>
+            <aside class="card summary">
+                <h2 class="card__title"><i class="fa-solid fa-receipt"></i> ملخص الطلب</h2>
+                <div class="sum-row"><span>إجمالي المنتجات</span><strong>{{ number_format($total) }} ج.م</strong></div>
+                <div class="sum-row"><span>الشحن</span><strong style="font-size: .85rem; color: var(--success);">يتحدد بعد التواصل</strong></div>
+                <hr style="border: 0; border-top: 1px solid var(--line); margin: 10px 0;">
+                <div class="sum-row sum-row--total"><span>الإجمالي</span><strong>{{ number_format($total) }} ج.م</strong></div>
+                <a href="{{ route('checkout.index') }}" class="btn btn--gold btn--block btn--lg">إتمام الطلب <i class="fa-solid fa-arrow-left"></i></a>
+                <a href="{{ route('all_rooms') }}" class="btn btn--ghost-dark btn--block" style="margin-top: 10px;">كمّل التسوق</a>
+                <p class="summary__note"><i class="fa-solid fa-shield-halved" style="color: var(--gold-3);"></i> هنكلمك نأكد الطلب قبل الشحن</p>
+            </aside>
         </div>
-
     @endif
 </div>
 @endsection
-
-@push('scripts')
-<script>
-function autoStepQty(id, change) {
-    const input = document.getElementById('qty-' + id);
-    const form = document.getElementById('update-form-' + id);
-
-    let value = parseInt(input.value) + change;
-
-    if (value >= 1) {
-        input.value = value;
-        form.submit();
-    }
-}
-</script>
-@endpush
