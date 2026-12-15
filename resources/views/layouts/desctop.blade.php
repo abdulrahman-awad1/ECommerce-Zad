@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'زاد للأثاث')</title>
+    <title>@yield('title', config('store.name_main').' '.config('store.name_suffix'))</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <meta name="theme-color" content="#101113">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
@@ -22,10 +26,11 @@
         <div class="header-content container">
         <div class="logo">
     <a href="{{ route('home') }}" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;">
-        <img src="{{ asset('images/logo.jpg') }}" alt="لوجو زاد للأثاث" class="logo-img">
+        <img src="{{ asset('images/logo.png') }}" alt="لوجو {{ config('store.name_main') }} {{ config('store.name_suffix') }}" class="logo-img">
         
         <div class="logo-text">
-            زاد <span style="color: var(--color-dark)">للأثاث</span>
+            <span class="brand-name">{{ config('store.name_main') }}</span>
+            <span class="brand-sub">{{ config('store.name_suffix') }}</span>
         </div>
     </a>
 </div>
@@ -193,8 +198,9 @@
         <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: right; padding-bottom: 30px;">
             
             <div class="footer-about">
-                <h3 style="color: var(--color-primary); margin-bottom: 15px;">زاد للأثاث</h3>
-                <p style="line-height: 1.6; color: #ccc;">وجهتكم الأولى للأثاث الراقي والفرادنيات المتميزة. نجمع بين الجودة العالية والتصاميم العصرية لتأثيث منزل أحلامكم.</p>
+                <img src="{{ asset('images/logo.png') }}" alt="" class="footer-brand-logo">
+                <h3 style="color: var(--color-primary); margin-bottom: 15px;">{{ config('store.name_main') }} {{ config('store.name_suffix') }}</h3>
+                <p style="line-height: 1.6; color: #ccc;">{{ config('store.tagline') }}</p>
             </div>
 
             <div class="footer-links">
@@ -208,9 +214,10 @@
 
             <div class="footer-contact">
                 <h3 style="margin-bottom: 15px;">تواصل معنا</h3>
-                <p style="color: #ccc; margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="margin-left: 10px;"></i> عزب النهضه ، دمياط</p>
-                <p style="color: #ccc; margin-bottom: 8px;"><i class="fas fa-phone" style="margin-left: 10px;"></i> 01019494330</p>
-                <p style="color: #ccc;"><i class="fab fa-whatsapp" style="margin-left: 10px;"></i> تواصل عبر الواتساب</p>
+                <p style="color: #ccc; margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="margin-left: 10px;"></i> {{ config('store.address_short') }}</p>
+                <p style="color: #ccc; margin-bottom: 8px;"><i class="fas fa-phone" style="margin-left: 10px;"></i> <a href="tel:{{ config('store.phone_intl') }}" style="color: #ccc; direction: ltr; display: inline-block;">{{ config('store.phone') }}</a></p>
+                <p style="color: #ccc; margin-bottom: 8px;"><i class="fab fa-whatsapp" style="margin-left: 10px;"></i> <a href="https://wa.me/{{ config('store.whatsapp') }}" target="_blank" rel="noopener" style="color: #ccc;">تواصل عبر الواتساب</a></p>
+                <p style="display: flex; gap: 15px; font-size: 1.2em;"><a href="{{ config('store.facebook') }}" target="_blank" rel="noopener" style="color: #ccc;" title="فيسبوك"><i class="fab fa-facebook-f"></i></a><a href="{{ config('store.tiktok') }}" target="_blank" rel="noopener" style="color: #ccc;" title="تيك توك"><i class="fab fa-tiktok"></i></a></p>
             </div>
 
         </div>
@@ -218,7 +225,7 @@
         <hr style="border: 0; border-top: 1px solid #333; margin-bottom: 20px;">
 
         <div class="footer-bottom" style="text-align: center; color: #888; font-size: 0.9em;">
-            <p>&copy; 2025 زاد للأثاث. جميع الحقوق محفوظة.</p>
+            <p>&copy; {{ date('Y') }} {{ config('store.name_main') }} {{ config('store.name_suffix') }}. جميع الحقوق محفوظة.</p>
         </div>
     </div>
 </footer>
@@ -268,7 +275,7 @@
         </form>
     </div>
 </div>
-    <a href="https://wa.me/201234567890" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="تواصل معنا عبر واتساب">
+    <a href="https://wa.me/{{ config('store.whatsapp') }}" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="تواصل معنا عبر واتساب">
     <i class="fab fa-whatsapp"></i>
 </a>
 

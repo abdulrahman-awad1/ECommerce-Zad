@@ -41,7 +41,7 @@
     }
     .btn-whatsapp { background: #25D366; }
     .btn-facebook { background: #1877F2; }
-    .btn-instagram { background: #E4405F; }
+    .btn-tiktok { background: #000000; }
     
     .map-container {
         height: 400px;
@@ -112,7 +112,7 @@
                 <i class="fas fa-map-marker-alt"></i>
                 <div>
                     <h4 style="font-size: 1rem;">المعرض الرئيسي</h4>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">دمياط، عزب النهضة، شارع الموقف الجديد</p>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">{{ config('store.address') }}</p>
                 </div>
             </div>
 
@@ -120,7 +120,7 @@
                 <i class="fas fa-phone-alt"></i>
                 <div>
                     <h4 style="font-size: 1rem;">اتصل بنا</h4>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem; direction: ltr;">+20 10 00408109</p>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem; direction: ltr; text-align: right;"><a href="tel:{{ config('store.phone_intl') }}" style="color: inherit;">{{ config('store.phone') }}</a></p>
                 </div>
             </div>
 
@@ -130,7 +130,7 @@
                 <i class="fas fa-clock"></i>
                 <div>
                     <h4 style="font-size: 1rem;">مواعيد العمل</h4>
-                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">يومياً من 10:00 صباحاً حتى 11:00 مساءً</p>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">{{ config('store.working_hours') }}</p>
                 </div>
             </div>
         </div>
@@ -138,14 +138,14 @@
         <div class="social-box">
             <h3 style="margin-bottom: 25px;">تواصل سريع</h3>
             <div style="display: flex; flex-direction: column; gap: 10px;">
-                <a href="https://wa.me/+201000408109" target="_blank" class="social-btn btn-whatsapp">
+                <a href="https://wa.me/{{ config('store.whatsapp') }}" target="_blank" rel="noopener" class="social-btn btn-whatsapp">
                     <i class="fab fa-whatsapp"></i> تحدث معنا عبر واتساب
                 </a>
-                <a href="https://www.facebook.com/share/1AkxmSTaXo/" target="_blank" class="social-btn btn-facebook">
+                <a href="{{ config('store.facebook') }}" target="_blank" rel="noopener" class="social-btn btn-facebook">
                     <i class="fab fa-facebook-f"></i> تابعنا على فيسبوك
                 </a>
-                <a href="#" class="social-btn btn-instagram">
-                    <i class="fab fa-instagram"></i> تابعنا على إنستجرام
+                <a href="{{ config('store.tiktok') }}" target="_blank" rel="noopener" class="social-btn btn-tiktok">
+                    <i class="fab fa-tiktok"></i> تابعنا على تيك توك
                 </a>
             </div>
             <p style="margin-top: 20px; font-size: 0.85rem; color: var(--color-text-muted);">
@@ -156,7 +156,7 @@
 
     <div class="map-container">
         <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3411.365314050965!2d31.791552075505963!3d31.238320974343946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzHCsDE0JzE4LjAiTiAzMcKwNDcnMzguOSJF!5e0!3m2!1sen!2seg!4v1716294747424!5m2!1sen!2seg" 
+            src="{{ config('store.map_embed') }}" 
             width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
         </iframe>
     </div>

@@ -14,13 +14,13 @@
     .main-image img { width: 100%; height: 500px; object-fit: cover; display: block; transition: 0.3s ease; }
     .image-slider { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
     .image-slider img { width: 85px; height: 85px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid transparent; transition: 0.3s; }
-    .image-slider img.active { border-color: #C8A461; transform: scale(0.95); }
+    .image-slider img.active { border-color: var(--color-gold); transform: scale(0.95); }
 
     /* 3. تفاصيل النص */
     .text-section { flex: 1; min-width: 350px; }
     .product-title { font-size: 2.2rem; font-weight: 800; color: #333; margin-bottom: 20px; }
     .price-section { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .price-main { font-size: 2rem; font-weight: 800; color: #C8A461; }
+    .price-main { font-size: 2rem; font-weight: 800; color: var(--color-gold-text); }
     .price-old { text-decoration: line-through; color: #999; font-size: 1.2rem; }
     .discount-tag { background: #e74c3c; color: #fff; padding: 4px 12px; border-radius: 50px; font-size: 0.9rem; font-weight: bold; }
     .product-details-text { line-height: 1.8; color: #666; font-size: 1.05rem; margin-bottom: 30px; }
@@ -46,25 +46,25 @@
         width: 40px; height: 100%; border: none; background: #eee; 
         font-size: 1.3rem; cursor: pointer; transition: 0.2s; 
     }
-    .qty-stepper button:hover { background: #e0e0e0; color: #C8A461; }
+    .qty-stepper button:hover { background: #e0e0e0; color: var(--color-gold-text); }
     .qty-stepper input { 
         width: 50px; border: none; text-align: center; font-weight: bold; 
         font-size: 1.1rem; outline: none; background: transparent; 
     }
 
     .add-to-cart-btn-new { 
-        flex-grow: 1; height: 50px; background-color: #C8A461; color: white; border: none; 
+        flex-grow: 1; height: 50px; background-color: var(--color-gold); color: var(--color-ink); border: none; 
         border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; 
         transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
     }
-    .add-to-cart-btn-new:hover { background-color: #333; transform: translateY(-2px); }
+    .add-to-cart-btn-new:hover { background-color: var(--color-ink); color: var(--color-gold); transform: translateY(-2px); }
 
     /* 6. التابات والجدول */
     .product-tabs-section { margin-top: 60px; }
     .tabs-nav { display: flex; gap: 30px; border-bottom: 2px solid #eee; margin-bottom: 25px; }
     .tab-button { padding: 12px 5px; cursor: pointer; font-weight: bold; color: #888; transition: 0.3s; position: relative; }
-    .tab-button.active { color: #C8A461; }
-    .tab-button.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: #C8A461; }
+    .tab-button.active { color: var(--color-gold-text); }
+    .tab-button.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: var(--color-gold); }
     .tab-content { display: none; animation: fadeIn 0.4s; }
     .tab-content.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -137,7 +137,7 @@
 
             <p class="product-details-text">{{ $room->description }}</p>
 
-            <a href="https://wa.me/+201000408109" target="_blank" class="whatsapp-cta">
+            <a href="https://wa.me/{{ config('store.whatsapp') }}?text={{ urlencode('مرحباً، أستفسر عن: '.$room->room_name) }}" target="_blank" rel="noopener" class="whatsapp-cta">
                 <i class="fab fa-whatsapp"></i> تواصل معنا
             </a>
 

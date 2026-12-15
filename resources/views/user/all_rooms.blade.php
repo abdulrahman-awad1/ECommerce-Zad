@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'زاد للأثاث | المعرض')
+@section('title', config('store.name_main').' '.config('store.name_suffix').' | المعرض')
 
 @section('content')
 
@@ -50,7 +50,7 @@
         gap: 10px;
     }
     .filter-options label { cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #666; }
-    .filter-options input[type="checkbox"] { width: 16px; height: 16px; accent-color: #c8a461; }
+    .filter-options input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--color-gold); }
     
     .filter-select { 
         width: 100%; 
@@ -62,9 +62,9 @@
     .btn-filter { 
         width: 100%; 
         padding: 10px; 
-        background: #c8a461; 
+        background: var(--color-gold); 
         border: none; 
-        color: #fff; 
+        color: var(--color-ink); 
         border-radius: 6px; 
         cursor: pointer; 
         font-weight: bold; 
@@ -98,11 +98,11 @@
     .room-desc { font-size: 0.75rem; color: #888; height: 35px; overflow: hidden; line-height: 1.4; }
     
     .price-row { margin: 10px 0; }
-    .price-main { font-weight: 800; color: #c8a461; font-size: 1rem; }
+    .price-main { font-weight: 800; color: var(--color-gold-text); font-size: 1rem; }
 
     .add-to-cart-btn {
-        width: 100%; border: 1px solid #c8a461; padding: 8px; border-radius: 5px; 
-        background: transparent; color: #c8a461; font-weight: bold; font-size: 0.8rem;
+        width: 100%; border: 1px solid var(--color-gold); padding: 8px; border-radius: 5px; 
+        background: transparent; color: var(--color-gold-text); font-weight: bold; font-size: 0.8rem;
     }
 
     /* --- تعديلات الجوال --- */

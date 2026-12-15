@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                                 <p style="font-size: 0.75rem; color: #777; margin: 0; line-height: 1.2;">${room.description ?? ''}</p>
                                             </div>
                                             <div style="margin-top: 10px;">
-                                                <span style="display: block; color: #b08d57; font-weight: bold; font-size: 0.9rem; margin-bottom: 8px;">${room.price} ج.م</span>
+                                                <span style="display: block; color: var(--color-gold-text); font-weight: bold; font-size: 0.9rem; margin-bottom: 8px;">${room.price} ج.م</span>
                                                 <a href="${room.url}" style="display: block; background: #333; color: #fff; text-align: center; padding: 6px; border-radius: 5px; text-decoration: none; font-size: 0.8rem;">التفاصيل</a>
                                             </div>
                                         </div>

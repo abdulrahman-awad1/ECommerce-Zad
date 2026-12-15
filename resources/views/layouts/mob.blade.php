@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'زاد للأثاث')</title>
+    <title>@yield('title', config('store.name_main').' '.config('store.name_suffix'))</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
+    <meta name="theme-color" content="#101113">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
     
     <style>
         /* تنسيقات الموبايل الأساسية */
-        body { padding-top: 60px; padding-bottom: 70px; background: #f9f9f9; }
+        body { padding-top: 60px; padding-bottom: 70px; background: var(--color-bg); }
         
         .mobile-header {
             position: fixed; top: 0; left: 0; right: 0; height: 60px;
@@ -49,7 +53,7 @@
 <div id="sideCartMobile" style="position: fixed; top: 0; left: -100%; width: 300px; height: 100%; background: #fff; z-index: 4000; transition: 0.3s; box-shadow: 5px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column;">
     <div style="padding: 20px; background: #f8f9fa; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee;">
         <i class="fas fa-shopping-bag" onclick="toggleSideCart()" style="font-size: 1.2rem; cursor: pointer; color: #666;"></i>
-        <span style="font-weight: bold; color: #b08d57;">سلة المشتريات</span>
+        <span style="font-weight: bold; color: var(--color-gold-text);">سلة المشتريات</span>
     </div>
 
     <div style="flex: 1; overflow-y: auto; padding: 15px;">
@@ -83,7 +87,7 @@
                 <span>الإجمالي:</span>
                 <span>{{ number_format($cartTotal) }} ج.م</span>
             </div>
-            <a href="{{ route('checkout.index') }}" style="display: block; background: #b08d57; color: #fff; text-align: center; padding: 12px; border-radius: 5px; text-decoration: none;">إتمام الطلب</a>
+            <a href="{{ route('checkout.index') }}" style="display: block; background: var(--color-gold); color: var(--color-ink); font-weight: 700; text-align: center; padding: 12px; border-radius: 5px; text-decoration: none;">إتمام الطلب</a>
         </div>
     @endif
 </div>
@@ -92,20 +96,20 @@
 
 <div id="sideMenuMobile" style="position: fixed; top: 0; right: -100%; width: 280px; height: 100%; background: #fff; z-index: 4000; transition: 0.3s; box-shadow: -5px 0 15px rgba(0,0,0,0.1);">
     <div style="padding: 20px; background: #f8f9fa; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee;">
-        <span style="font-weight: bold; color: #b08d57;">القائمة</span>
+        <span style="font-weight: bold; color: var(--color-gold-text);">القائمة</span>
         <i class="fas fa-times" onclick="toggleSideMenu()" style="font-size: 1.2rem; cursor: pointer; color: #666;"></i>
     </div>
     
     <nav style="padding: 10px 0;">
-        <a href="{{ route('home') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-home" style="margin-left: 10px; color: #b08d57;"></i> الرئيسية</a>
-        <a href="{{ route('sections') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-th-large" style="margin-left: 10px; color: #b08d57;"></i> الأقسام</a>
+        <a href="{{ route('home') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-home" style="margin-left: 10px; color: var(--color-gold-text);"></i> الرئيسية</a>
+        <a href="{{ route('sections') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-th-large" style="margin-left: 10px; color: var(--color-gold-text);"></i> الأقسام</a>
         @auth
-            <a href="{{ route('user.orders') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-box-open" style="margin-left: 10px; color: #b08d57;"></i> طلباتي</a>
+            <a href="{{ route('user.orders') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-box-open" style="margin-left: 10px; color: var(--color-gold-text);"></i> طلباتي</a>
         @endauth
-        <a href="{{ route('contact') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-envelope" style="margin-left: 10px; color: #b08d57;"></i> تواصل معنا</a>
+        <a href="{{ route('contact') }}" style="display: block; padding: 15px 20px; text-decoration: none; color: #333; border-bottom: 1px solid #f9f9f9;"><i class="fas fa-envelope" style="margin-left: 10px; color: var(--color-gold-text);"></i> تواصل معنا</a>
         
         @guest
-            <a href="#" onclick="toggleSideMenu(); document.getElementById('auth-btn').click();" style="display: block; padding: 15px 20px; text-decoration: none; color: #333;"><i class="fas fa-sign-in-alt" style="margin-left: 10px; color: #b08d57;"></i> تسجيل الدخول</a>
+            <a href="#" onclick="toggleSideMenu(); document.getElementById('auth-btn').click();" style="display: block; padding: 15px 20px; text-decoration: none; color: #333;"><i class="fas fa-sign-in-alt" style="margin-left: 10px; color: var(--color-gold-text);"></i> تسجيل الدخول</a>
         @endguest
 
         @auth
@@ -119,7 +123,7 @@
 
 <div id="sideMenuOverlay" onclick="toggleSideMenu()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3999;"></div>
 
-<header class="mobile-header" style="display: flex; align-items: center; justify-content: space-between; padding: 0 15px; height: 60px; background: #fff; position: fixed; top: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: visible;">
+<header class="mobile-header" style="display: flex; align-items: center; justify-content: space-between; padding: 0 15px; height: 60px; background: var(--color-black); position: fixed; top: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: visible;">
     
     <div style="flex: 1; display: flex; align-items: center; gap: 15px;">
         <i class="fas fa-bars" onclick="toggleSideMenu()" style="font-size: 1.2rem; color: #333; cursor: pointer;"></i>
@@ -128,8 +132,9 @@
 
     <div style="flex: 2; display: flex; justify-content: center; align-items: center;">
         <a href="{{ route('home') }}" style="display: flex; align-items: center; gap: 6px; text-decoration: none; color: inherit;">
-            <img src="{{ asset('images/logo.jpg') }}" alt="لوجو" style="height: 30px; width: auto; border-radius: 4px;">
-            <span style="font-weight: bold; font-size: 1rem; color: #b08d57; white-space: nowrap;">زاد <span style="color: #333">للأثاث</span></span>
+            <img src="{{ asset('images/logo.png') }}" alt="لوجو {{ config('store.name_main') }} {{ config('store.name_suffix') }}" class="m-logo-img">
+            <span class="logo-text m-logo-text"><span class="brand-name">{{ config('store.name_main') }}</span>
+            <span class="brand-sub">{{ config('store.name_suffix') }}</span></span>
         </a>
     </div>
 
@@ -165,7 +170,7 @@
         <div style="position: relative; cursor: pointer;" onclick="toggleSideCart()">
             <i class="fas fa-shopping-bag" style="font-size: 1.2rem; color: #333;"></i>
             @if(isset($cartCount) && $cartCount > 0)
-                <span class="badge cart-count" style="position: absolute; top: -8px; right: -8px; background: #b08d57; color: #fff; border-radius: 50%; padding: 1px 5px; font-size: 9px;">{{ $cartCount }}</span>
+                <span class="badge cart-count" style="position: absolute; top: -8px; right: -8px; background: var(--color-gold); color: var(--color-ink); border-radius: 50%; padding: 1px 5px; font-size: 9px;">{{ $cartCount }}</span>
             @endif
         </div>
     </div>
@@ -239,16 +244,19 @@
         @yield('content')
     </main>
 
-    <footer class="main-footer" style="background: #333; color: #fff; padding: 30px 15px; text-align: center;">
+    <footer class="main-footer" style="padding: 30px 15px; text-align: center;">
         <div class="footer-about">
-            <h3 style="color: var(--color-primary);">زاد للأثاث</h3>
+            <img src="{{ asset('images/logo.png') }}" alt="" class="footer-brand-logo">
+            <h3 style="color: var(--color-primary);">{{ config('store.name_main') }} {{ config('store.name_suffix') }}</h3>
             <p style="font-size: 0.9em; color: #ccc;">وجهتكم الأولى للأثاث الراقي.</p>
         </div>
         <div style="margin: 20px 0; display: flex; justify-content: center; gap: 20px;">
             <a href="{{route('contact')}}" style="color: #fff; text-decoration: none;">تواصل معنا</a>
-            <a href="https://wa.me/201019494330" style="color: #25d366; text-decoration: none;"><i class="fab fa-whatsapp"></i> واتساب</a>
+            <a href="https://wa.me/{{ config('store.whatsapp') }}" target="_blank" rel="noopener" style="color: #25d366; text-decoration: none;"><i class="fab fa-whatsapp"></i> واتساب</a>
+            <a href="{{ config('store.facebook') }}" target="_blank" rel="noopener" style="color: #fff; text-decoration: none;"><i class="fab fa-facebook-f"></i></a>
+            <a href="{{ config('store.tiktok') }}" target="_blank" rel="noopener" style="color: #fff; text-decoration: none;"><i class="fab fa-tiktok"></i></a>
         </div>
-        <p style="font-size: 0.8em; color: #888;">&copy; 2025 جميع الحقوق محفوظة.</p>
+        <p style="font-size: 0.8em; color: #888;">&copy; {{ date('Y') }} {{ config('store.name_main') }} {{ config('store.name_suffix') }}. جميع الحقوق محفوظة.</p>
     </footer>
 
     <div id="auth-modal" class="modal-overlay">
@@ -282,7 +290,7 @@
         </div>
     </div>
 
-    <a href="https://wa.me/201019494330" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/{{ config('store.whatsapp') }}" class="whatsapp-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 
     <script src="{{ asset('js/auth-modal.js') }}"></script>
     <script src="{{ asset('js/script.js') }}"></script>

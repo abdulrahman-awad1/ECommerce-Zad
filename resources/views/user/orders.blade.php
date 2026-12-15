@@ -5,13 +5,13 @@
 @push('styles')
 <style>
     .orders-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; font-family: 'Cairo', sans-serif; }
-    .page-title { border-right: 5px solid #C8A461; padding-right: 15px; margin-bottom: 30px; font-weight: bold; }
+    .page-title { border-right: 5px solid var(--color-gold); padding-right: 15px; margin-bottom: 30px; font-weight: bold; }
     
     .order-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 20px; margin-bottom: 20px; transition: 0.3s; position: relative; }
     .order-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
     
     .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f5f5f5; padding-bottom: 15px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
-    .order-id { font-weight: bold; color: #C8A461; }
+    .order-id { font-weight: bold; color: var(--color-gold-text); }
     .order-status { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; background: #fdfaf4; color: #856404; font-weight: 600; }
     
     .order-item { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; padding: 10px; background: #fafafa; border-radius: 8px; }

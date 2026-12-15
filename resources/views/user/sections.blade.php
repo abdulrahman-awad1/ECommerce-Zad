@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'أقسام المتجر | زاد للأثاث')
+@section('title', 'أقسام المتجر | '.config('store.name_main').' '.config('store.name_suffix'))
 
 @push('styles')
 <style>
