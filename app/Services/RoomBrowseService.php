@@ -6,6 +6,8 @@ use App\Models\Room;
 
 class RoomBrowseService
 {
+    private const NO_PRICE_LAST = 'CASE WHEN hide_price = 1 OR price IS NULL OR price = 0 THEN 1 ELSE 0 END';
+
     public function filter(array $filters)
     {
         $query = Room::where('is_published', true)
@@ -20,12 +22,13 @@ class RoomBrowseService
         }
 
         if (isset($filters['has_discount'])) {
-            $query->where('discount', '>', 0);
+            $query->where('discount', '>', 0)->withVisiblePrice();
         }
 
         match ($filters['sort'] ?? 'latest') {
-            'price_asc'  => $query->orderBy('price'),
-            'price_desc' => $query->orderByDesc('price'),
+            // المنتجات اللي من غير سعر بتيجي في الآخر
+            'price_asc'  => $query->orderByRaw(self::NO_PRICE_LAST)->orderBy('price'),
+            'price_desc' => $query->orderByRaw(self::NO_PRICE_LAST)->orderByDesc('price'),
             default      => $query->latest()
         };
 

@@ -12,9 +12,21 @@ class RoomPricingService
 {
     public function format($room)
 {
+    // منتج من غير سعر أو سعره مخفي
+    if (! $room->has_price) {
+        return [
+            'has_price' => false,
+            'is_discounted' => false,
+            'price' => null,
+            'old_price' => null,
+            'discount_percent' => null,
+        ];
+    }
+
     $isDiscounted = $room->discount > 0;
 
     return [
+        'has_price' => true,
         'is_discounted' => $isDiscounted,
 
         // السعر الأساسي من الداتابيز

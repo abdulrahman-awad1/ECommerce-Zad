@@ -4,7 +4,8 @@
     $images = collect($room->images ?? []);
     $srcs   = $images->map(fn ($img) => asset('images/uploads/' . ltrim($img->image_path, '/')))->values();
     if ($srcs->isEmpty()) { $srcs = collect([$room->image_url ?? asset('images/logo-full.jpg')]); }
-    $waText = 'مرحباً، أستفسر عن: ' . $room->room_name . ' — ' . route('show_room', $room->id);
+    $hasPrice = (bool) $room->has_price;
+    $waText = ($hasPrice ? 'مرحباً، أستفسر عن: ' : 'مرحباً، أستفسر عن سعر: ') . $room->room_name . ' — ' . route('show_room', $room->id);
     $waLink = 'https://wa.me/' . config('store.whatsapp') . '?text=' . urlencode($waText);
     $saving = $room->is_discounted
         ? number_format((float) str_replace(',', '', $room->old_price) - (float) str_replace(',', '', $room->formatted_price))
@@ -57,10 +58,20 @@
 
             <h1>{{ $room->room_name }}</h1>
 
-            <div class="price">
-                <span class="price__now">{{ $room->formatted_price }} <small>ج.م</small></span>
-                @if($room->is_discounted)<span class="price__old">{{ $room->old_price }} ج.م</span>@endif
-            </div>
+            @if($hasPrice)
+                <div class="price">
+                    <span class="price__now">{{ $room->formatted_price }} <small>ج.م</small></span>
+                    @if($room->is_discounted)<span class="price__old">{{ $room->old_price }} ج.م</span>@endif
+                </div>
+            @else
+                <div class="ask-price">
+                    <span class="ask-price__icon"><i class="fa-regular fa-comment-dots"></i></span>
+                    <span>
+                        <strong>السعر عند الاستفسار</strong>
+                        <small>كلمنا على واتساب أو اتصل بينا وهنبلغك بالسعر والتفاصيل.</small>
+                    </span>
+                </div>
+            @endif
             @if($saving)
                 <span class="pinfo__save"><i class="fa-solid fa-tag"></i> هتوفر {{ $saving }} ج.م</span>
             @endif
@@ -71,6 +82,7 @@
                 <div style="height: 20px;"></div>
             @endif
 
+            @if($hasPrice)
             <form action="{{ route('cart.add') }}" method="POST" id="buyForm">
                 @csrf
                 <input type="hidden" name="room_id" value="{{ $room->id }}">
@@ -86,6 +98,16 @@
             <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn--wa btn--lg btn--block">
                 <i class="fa-brands fa-whatsapp"></i> اسأل عن المنتج على واتساب
             </a>
+            @else
+            <div id="buyForm" style="display: grid; gap: 12px;">
+                <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn--wa btn--lg btn--block">
+                    <i class="fa-brands fa-whatsapp"></i> اسأل عن السعر على واتساب
+                </a>
+                <a href="tel:{{ config('store.phone_intl') }}" class="btn btn--ghost-dark btn--lg btn--block">
+                    <i class="fa-solid fa-phone"></i> اتصل بينا <span dir="ltr">{{ config('store.phone') }}</span>
+                </a>
+            </div>
+            @endif
 
             <div class="pinfo__perks">
                 <div class="perk"><i class="fa-solid fa-store"></i><span>عاينه بنفسك في المعرض — {{ config('store.address_short') }}</span></div>
@@ -101,8 +123,16 @@
 <div class="sticky-buy" data-sticky-buy>
     <div>
         <div style="font-size: .8rem; color: var(--muted); max-width: 46vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $room->room_name }}</div>
-        <span class="price__now">{{ $room->formatted_price }} <small>ج.م</small></span>
+        @if($hasPrice)
+            <span class="price__now">{{ $room->formatted_price }} <small>ج.م</small></span>
+        @else
+            <strong style="font-size: .95rem;">السعر عند الاستفسار</strong>
+        @endif
     </div>
-    <button type="submit" form="buyForm" class="btn btn--gold"><i class="fa-solid fa-bag-shopping"></i> أضف للسلة</button>
+    @if($hasPrice)
+        <button type="submit" form="buyForm" class="btn btn--gold"><i class="fa-solid fa-bag-shopping"></i> أضف للسلة</button>
+    @else
+        <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn btn--wa"><i class="fa-brands fa-whatsapp"></i> اسأل عن السعر</a>
+    @endif
 </div>
 @endsection

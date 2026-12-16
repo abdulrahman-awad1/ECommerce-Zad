@@ -30,7 +30,7 @@ class RoomService
     {
         return $rooms->map(function ($room) {
             $room->main_image = $this->mainImage($room);
-            $room->price_text = number_format($room->price) . ' ج.م';
+            $room->price_text = $room->has_price ? number_format((float) $room->price) . ' ج.م' : 'السعر عند الاستفسار';
             return $room;
         });
     }
@@ -53,8 +53,9 @@ class RoomService
             'category_id' => $data['category_id'],
             'description' => $data['description'] ?? null,
             'sku' => $data['sku'] ?? null,
-            'price' => $data['price'],
-            'discount' => $data['discount'] ?? 0,
+            'price' => $data['price'] ?? null,
+            'discount' => ($data['price'] ?? null) ? ($data['discount'] ?? 0) : 0,
+            'hide_price' => ! empty($data['hide_price']),
             'is_published' => isset($data['is_published']),
             'is_featured' => isset($data['is_featured']),
         ]);
@@ -67,8 +68,9 @@ class RoomService
             'category_id' => $data['category_id'],
             'description' => $data['description'] ?? null,
             'sku' => $data['sku'] ?? null,
-            'price' => $data['price'],
-            'discount' => $data['discount'] ?? 0,
+            'price' => $data['price'] ?? null,
+            'discount' => ($data['price'] ?? null) ? ($data['discount'] ?? 0) : 0,
+            'hide_price' => (bool) ($data['hide_price'] ?? false),
             'is_published' => (bool) ($data['is_published'] ?? false),
             'is_featured'  => (bool) ($data['is_featured'] ?? false),
         ]);

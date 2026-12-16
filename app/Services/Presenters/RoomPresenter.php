@@ -25,6 +25,7 @@ class RoomPresenter
             'category_name' => $room->category->name ?? null,
             'images' => $room->images, 
             'image_url' => $this->mainImage($room),
+            'has_price' => $pricing['has_price'],
             'formatted_price' => $pricing['price'],
             'old_price' => $pricing['old_price'],
             'is_discounted' => $pricing['is_discounted'],
@@ -38,7 +39,7 @@ class RoomPresenter
             return asset('images/uploads/' . $room->images->first()->image_path);
         }
 
-        return asset('images/no-image.jpg');
+        return asset('images/logo-full.jpg');
     
     }
 

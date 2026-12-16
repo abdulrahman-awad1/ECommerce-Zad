@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إدارة المنتجات | لوحة تحكم الفرش الذهبي</title>
+    <title>إدارة المنتجات | لوحة تحكم {{ config('store.name_main') }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -127,7 +127,7 @@
 
 <div class="admin-wrapper">
     <div class="sidebar">
-        <div class="logo">لوحة إدارة <span>زاد</span></div>
+        <div class="logo">لوحة إدارة <span>{{ config('store.name_main') }}</span></div>
         
         <a href="{{ route('home') }}" class="nav-link">
             <i class="fas fa-tachometer-alt"></i> لوحة التحكم
@@ -223,8 +223,15 @@
                             <strong>{{ $room->room_name }}</strong><br>
                         </td>
                         <td>{{ $room->category->name ?? 'غير مصنف' }}</td> 
-                        <td>{{ number_format($room->price + ($room->discount ?? 0), 2) }} ج.م</td>
-                        <td>{{ number_format($room->price , 2) }} ج.م</td>
+                        @if($room->price === null)
+                            <td colspan="2"><span class="status draft">بدون سعر</span></td>
+                        @else
+                            <td>{{ number_format((float) $room->price + (float) ($room->discount ?? 0), 2) }} ج.م</td>
+                            <td>
+                                {{ number_format((float) $room->price, 2) }} ج.م
+                                @if($room->hide_price)<br><span class="status draft"><i class="fas fa-eye-slash"></i> السعر مخفي</span>@endif
+                            </td>
+                        @endif
                         <td>
                             @if($room->is_published)
                                 <span class="status published">منشور</span>

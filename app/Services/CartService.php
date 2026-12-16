@@ -24,9 +24,12 @@ class CartService
 
     public function items(): Collection
     {
+        // المنتجات اللي اتشالت أو بقت من غير سعر ظاهر مش بتتحسب في السلة
         return Cart::with('room.images')
             ->where('cart_token', $this->getCartToken())
-            ->get();
+            ->get()
+            ->filter(fn ($item) => $item->room && $item->room->has_price)
+            ->values();
     }
 
     public function formattedItems(): Collection
@@ -65,6 +68,10 @@ class CartService
     public function add(int $roomId, int $qty = 1): void
     {
         $room = Room::findOrFail($roomId);
+
+        if (! $room->is_published || ! $room->has_price) {
+            throw new \DomainException('المنتج ده سعره عند الاستفسار، تواصل معانا على واتساب لمعرفة السعر.');
+        }
 
         $item = Cart::where('cart_token', $this->getCartToken())
             ->where('room_id', $roomId)

@@ -298,59 +298,83 @@
     </div>
 </div>
 
-{{-- ============ تسجيل الدخول ============ --}}
+{{-- ============ تسجيل الدخول / حساب جديد ============ --}}
 @guest
-<div class="modal" id="authModal" aria-hidden="true" role="dialog" aria-label="تسجيل الدخول" @if($openAuth) data-autopen="{{ $openAuth }}" @endif>
-    <div class="modal__card">
-        <button class="icon-btn icon-btn--soft modal__close" data-close aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+@php
+    $authTab = old('auth_form', $openAuth ?: 'login');
+    $authErr = fn ($field) => old('auth_form') ? $errors->first($field) : null;
+@endphp
+<div class="modal" id="authModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authTitle" @if($openAuth) data-autopen="{{ $authTab }}" @endif>
+    <div class="modal__card" tabindex="-1">
+        <button class="icon-btn modal__close" data-close aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+
         <div class="modal__brand">
             <img src="{{ asset('images/logo.png') }}" alt="">
-            <h3>أهلاً بيك في {{ config('store.name_main') }}</h3>
-            <p>سجّل دخولك عشان تتابع طلباتك بسهولة</p>
-        </div>
-        <div class="tabs" role="tablist">
-            <button class="tabs__btn is-active" data-auth-switch="login" role="tab">تسجيل الدخول</button>
-            <button class="tabs__btn" data-auth-switch="register" role="tab">حساب جديد</button>
+            <h3 id="authTitle">أهلاً بيك في <bdi>{{ config('store.name_main') }}</bdi></h3>
+            <p>سجّل دخولك عشان تتابع طلباتك وتوصلك التنبيهات</p>
         </div>
 
-        @if($openAuth && $errors->any())
-            <div class="alert alert--error">
-                @foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach
+        <div class="modal__body">
+            <div class="tabs" role="tablist">
+                <button type="button" class="tabs__btn {{ $authTab === 'login' ? 'is-active' : '' }}" data-auth-switch="login" role="tab">تسجيل الدخول</button>
+                <button type="button" class="tabs__btn {{ $authTab === 'register' ? 'is-active' : '' }}" data-auth-switch="register" role="tab">حساب جديد</button>
             </div>
-        @endif
 
-        <form class="form auth-pane is-active" data-auth-pane="login" action="{{ route('login') }}" method="POST">
-            @csrf
-            <input type="hidden" name="auth_form" value="login">
-            <label class="field"><span>البريد الإلكتروني</span>
-                <input type="email" name="email" value="{{ old('auth_form') === 'login' ? old('email') : '' }}" required autocomplete="email">
-            </label>
-            <label class="field"><span>كلمة المرور</span>
-                <input type="password" name="password" required autocomplete="current-password">
-            </label>
-            <label class="check"><input type="checkbox" name="remember" value="1"> <span>تذكرني</span></label>
-            <button type="submit" class="btn btn--gold btn--block btn--lg">دخول</button>
-        </form>
-
-        <form class="form auth-pane" data-auth-pane="register" action="{{ route('register') }}" method="POST">
-            @csrf
-            <input type="hidden" name="auth_form" value="register">
-            <label class="field"><span>الاسم</span>
-                <input type="text" name="name" value="{{ old('auth_form') === 'register' ? old('name') : '' }}" required autocomplete="name">
-            </label>
-            <label class="field"><span>البريد الإلكتروني</span>
-                <input type="email" name="email" value="{{ old('auth_form') === 'register' ? old('email') : '' }}" required autocomplete="email">
-            </label>
-            <div class="form-row">
+            {{-- الدخول --}}
+            <form class="auth-pane {{ $authTab === 'login' ? 'is-active' : '' }}" data-auth-pane="login" action="{{ route('login') }}" method="POST">
+                @csrf
+                <input type="hidden" name="auth_form" value="login">
+                @if(old('auth_form') === 'login' && $errors->any())
+                    <div class="alert alert--error" style="margin: 0;"><i class="fa-solid fa-circle-exclamation"></i> {{ $errors->first() }}</div>
+                @endif
+                <label class="field"><span>البريد الإلكتروني</span>
+                    <span class="input-icon"><i class="fa-regular fa-envelope"></i>
+                        <input type="email" name="email" value="{{ old('auth_form') === 'login' ? old('email') : '' }}" placeholder="name@example.com" required autocomplete="email" dir="ltr" style="text-align: right;">
+                    </span>
+                </label>
                 <label class="field"><span>كلمة المرور</span>
-                    <input type="password" name="password" required minlength="8" autocomplete="new-password">
+                    <span class="input-icon"><i class="fa-solid fa-lock"></i>
+                        <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" class="pw-toggle" data-pw-toggle aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
+                    </span>
+                </label>
+                <label class="check"><input type="checkbox" name="remember" value="1"> <span>تذكرني على الجهاز ده</span></label>
+                <button type="submit" class="btn btn--gold btn--block btn--lg">دخول <i class="fa-solid fa-arrow-left"></i></button>
+                <p class="auth-pane__switch">معندكش حساب؟ <button type="button" data-auth-switch="register">اعمل حساب جديد</button></p>
+            </form>
+
+            {{-- حساب جديد --}}
+            <form class="auth-pane {{ $authTab === 'register' ? 'is-active' : '' }}" data-auth-pane="register" action="{{ route('register') }}" method="POST">
+                @csrf
+                <input type="hidden" name="auth_form" value="register">
+                <label class="field {{ $authErr('name') && old('auth_form') === 'register' ? 'has-error' : '' }}"><span>الاسم</span>
+                    <span class="input-icon"><i class="fa-regular fa-user"></i>
+                        <input type="text" name="name" value="{{ old('auth_form') === 'register' ? old('name') : '' }}" placeholder="اسمك بالكامل" required autocomplete="name">
+                    </span>
+                    @if(old('auth_form') === 'register' && $errors->has('name'))<small class="field__error">{{ $errors->first('name') }}</small>@endif
+                </label>
+                <label class="field {{ old('auth_form') === 'register' && $errors->has('email') ? 'has-error' : '' }}"><span>البريد الإلكتروني</span>
+                    <span class="input-icon"><i class="fa-regular fa-envelope"></i>
+                        <input type="email" name="email" value="{{ old('auth_form') === 'register' ? old('email') : '' }}" placeholder="name@example.com" required autocomplete="email" dir="ltr" style="text-align: right;">
+                    </span>
+                    @if(old('auth_form') === 'register' && $errors->has('email'))<small class="field__error">{{ $errors->first('email') }}</small>@endif
+                </label>
+                <label class="field {{ old('auth_form') === 'register' && $errors->has('password') ? 'has-error' : '' }}"><span>كلمة المرور</span>
+                    <span class="input-icon"><i class="fa-solid fa-lock"></i>
+                        <input type="password" name="password" placeholder="8 حروف أو أرقام على الأقل" required minlength="8" autocomplete="new-password">
+                        <button type="button" class="pw-toggle" data-pw-toggle aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye"></i></button>
+                    </span>
+                    @if(old('auth_form') === 'register' && $errors->has('password'))<small class="field__error">{{ $errors->first('password') }}</small>@endif
                 </label>
                 <label class="field"><span>تأكيد كلمة المرور</span>
-                    <input type="password" name="password_confirmation" required minlength="8" autocomplete="new-password">
+                    <span class="input-icon"><i class="fa-solid fa-lock"></i>
+                        <input type="password" name="password_confirmation" placeholder="اكتبها تاني" required minlength="8" autocomplete="new-password">
+                    </span>
                 </label>
-            </div>
-            <button type="submit" class="btn btn--gold btn--block btn--lg">إنشاء الحساب</button>
-        </form>
+                <button type="submit" class="btn btn--gold btn--block btn--lg">إنشاء الحساب <i class="fa-solid fa-arrow-left"></i></button>
+                <p class="auth-pane__switch">عندك حساب؟ <button type="button" data-auth-switch="login">سجّل دخول</button></p>
+            </form>
+        </div>
     </div>
 </div>
 @endguest

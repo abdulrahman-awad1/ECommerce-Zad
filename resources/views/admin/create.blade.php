@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إضافة منتج جديد | لوحة تحكم الفرش الذهبي</title>
+    <title>إضافة منتج جديد | لوحة تحكم {{ config('store.name_main') }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -345,6 +345,17 @@
             .price-group { flex-direction: column; }
             .price-group .form-group { min-width: 100%; }
         }
+    
+        /* ===== السعر الاختياري ===== */
+        .price-hint { font-size: .85em; color: #888; margin-top: 6px; }
+        .hide-price-box {
+            display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; margin-bottom: 20px;
+            border: 1px dashed var(--color-accent-gold, #C8A461); border-radius: 8px; background: rgba(200, 164, 97, .08); cursor: pointer;
+        }
+        .hide-price-box input { width: 18px !important; height: 18px; margin-top: 3px; accent-color: #A9822F; flex-shrink: 0; }
+        .hide-price-box strong { display: block; }
+        .hide-price-box small { color: #777; }
+        .price-group.is-muted { opacity: .45; }
     </style>
 </head>
 <body>
@@ -352,7 +363,7 @@
     <div class="admin-wrapper">
         
         <aside class="sidebar">
-            <div class="logo">لوحة إدارة <span>زاد</span></div>
+            <div class="logo">لوحة إدارة <span>{{ config('store.name_main') }}</span></div>
             
             <a href="{{ route('home') }}" class="nav-link">
                 <i class="fas fa-tachometer-alt"></i> لوحة التحكم
@@ -401,12 +412,9 @@
                             <label for="category_id">التصنيف الرئيسي (اسم القسم):</label>
                             <select id="category_id" name="category_id" required>
                                 <option value="">اختر القسم</option>
-                                <option value=1 {{ old('category_id') == 1 ? 'selected' : '' }}>غرف نوم</option>
-                                <option value=2 {{ old('category_id') == 2 ? 'selected' : '' }}>غرف اطفال</option>
-                                <option value=3 {{ old('category_id') == 3 ? 'selected' : '' }}>صالون</option>
-                                <option value=4 {{ old('category_id') == 4 ? 'selected' : '' }}>سفرة</option>
-                                <option value=5 {{ old('category_id') == 5 ? 'selected' : '' }}>انتريهات</option>
-                                <option value=6 {{ old('category_id') == 6 ? 'selected' : '' }}>فرادنيات</option>
+                                @foreach(\App\Models\Category::orderBy('name')->get() as $category)
+                                    <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                                @endforeach
                             </select>
                             @error('category_id') <p class="error">{{ $message }}</p> @enderror
                         </div>
@@ -425,17 +433,27 @@
 
                         <div class="price-group">
                             <div class="form-group">
-                                <label for="price">السعر الأساسي (ج.م):</label>
-                                <input type="number" id="price" name="price" value="{{ old('price') }}" required placeholder="أدخل السعر">
+                                <label for="price">السعر (ج.م): <small style="font-weight: 400; color: #888;">(اختياري)</small></label>
+                                <input type="number" id="price" name="price" value="{{ old('price') }}" min="0" step="0.01" placeholder="سيبه فاضي لو المنتج من غير سعر">
+                                <p class="price-hint">لو سيبته فاضي، المنتج هيظهر بـ "السعر عند الاستفسار".</p>
                                 @error('price') <p class="error">{{ $message }}</p> @enderror
                             </div>
                             
                             <div class="form-group">
-                                <label for="discount">قيمة الخصم (ج.م أو %):</label>
-                                <input type="text" id="discount" name="discount" value="{{ old('discount') }}" placeholder="مثال: 500 أو 10%">
+                                <label for="discount">قيمة الخصم (ج.م):</label>
+                                <input type="number" id="discount" name="discount" value="{{ old('discount') }}" min="0" step="0.01" placeholder="مثال: 500">
+                                <p class="price-hint">السعر القديم اللي هيظهر مشطوب = السعر + الخصم.</p>
                                 @error('discount') <p class="error">{{ $message }}</p> @enderror
                             </div>
                         </div>
+                        <label class="hide-price-box" for="hide_price">
+                            <input type="checkbox" id="hide_price" name="hide_price" value="1" {{ old('hide_price') ? 'checked' : '' }}>
+                            <span>
+                                <strong>إخفاء السعر عن العملاء</strong>
+                                <small>المنتج هيظهر في الموقع بـ "السعر عند الاستفسار" وزرار واتساب بدل "أضف للسلة". السعر اللي هتكتبه (لو فيه) بيفضل محفوظ هنا.</small>
+                            </span>
+                        </label>
+
                         <div class="form-group">
                             <label for="description">الوصف:</label>
                             <textarea id="description" name="description" rows="5" required placeholder="وصف تفصيلي للغرفة، المواد المستخدمة، والمقاسات الأساسية.">{{ old('description') }}</textarea>
@@ -510,5 +528,17 @@
         });
     </script>
 
+
+<script>
+    // تعتيم خانات السعر لما يكون السعر مخفي أو فاضي (للتوضيح بس، القيم بتتحفظ عادي)
+    (function () {
+        const hide = document.getElementById('hide_price');
+        const group = document.querySelector('.price-group');
+        if (!hide || !group) return;
+        const sync = () => group.classList.toggle('is-muted', hide.checked);
+        hide.addEventListener('change', sync);
+        sync();
+    })();
+</script>
 </body>
 </html>
