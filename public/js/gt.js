@@ -23,8 +23,11 @@
         if (!el.classList.contains('search-panel') && !el.classList.contains('modal')) scrim?.classList.add('is-visible');
         document.body.classList.add('is-locked');
         openLayer = el;
-        const focusTarget = el.querySelector('input:not([type=hidden]), button, a');
-        setTimeout(() => focusTarget && focusTarget.focus({ preventScroll: true }), 60);
+        // على الكمبيوتر نركّز على أول خانة كتابة، وعلى الموبايل على الكارت نفسه عشان الكيبورد ما يفتحش لوحده
+        const touch = window.matchMedia('(hover: none)').matches;
+        const focusTarget = (!touch && (el.querySelector('.is-active input:not([type=hidden])') || el.querySelector('input:not([type=hidden])')))
+            || el.querySelector('.modal__card') || el.querySelector('button, a');
+        setTimeout(() => focusTarget && focusTarget.focus({ preventScroll: true }), 80);
     }
 
     function closePanel(restoreFocus = true) {
@@ -83,10 +86,26 @@
 
     /* ---------- تسجيل الدخول / حساب جديد ---------- */
     function switchAuth(mode) {
-        $$('[data-auth-switch]').forEach(b => b.classList.toggle('is-active', b.dataset.authSwitch === mode));
+        $$('.tabs [data-auth-switch]').forEach(b => b.classList.toggle('is-active', b.dataset.authSwitch === mode));
         $$('[data-auth-pane]').forEach(p => p.classList.toggle('is-active', p.dataset.authPane === mode));
     }
-    $$('[data-auth-switch]').forEach(b => b.addEventListener('click', () => switchAuth(b.dataset.authSwitch)));
+    $$('[data-auth-switch]').forEach(b => b.addEventListener('click', () => {
+        switchAuth(b.dataset.authSwitch);
+        if (!window.matchMedia('(hover: none)').matches) {
+            $(`[data-auth-pane="${b.dataset.authSwitch}"] input:not([type=hidden])`)?.focus();
+        }
+    }));
+
+    /* إظهار/إخفاء كلمة المرور */
+    document.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-pw-toggle]');
+        if (!t) return;
+        const input = t.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        t.querySelector('i').className = show ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        t.setAttribute('aria-label', show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+    });
     const authModal = $('#authModal');
     if (authModal && authModal.dataset.autopen) {
         switchAuth(authModal.dataset.autopen);
@@ -129,7 +148,7 @@
                             <a class="s-result" href="${esc(room.url)}" style="animation-delay:${i * 40}ms">
                                 <img src="${esc(room.image || '/images/logo-full.jpg')}" alt="" loading="lazy">
                                 <div><h4>${esc(room.name)}</h4><p>${esc(room.description)}</p></div>
-                                <strong>${esc(room.price)} ج.م</strong>
+                                <strong>${room.price ? esc(room.price) + ' ج.م' : 'السعر عند الاستفسار'}</strong>
                             </a>`).join('');
                     })
                     .catch(err => { if (err.name !== 'AbortError') hint('حصلت مشكلة في البحث، حاول تاني.'); });

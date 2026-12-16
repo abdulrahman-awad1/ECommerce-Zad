@@ -75,6 +75,7 @@ class RoomController extends Controller
         // معالجة الـ checkboxes
         $data['is_published'] = $request->boolean('is_published');
         $data['is_featured'] = $request->boolean('is_featured');
+        $data['hide_price'] = $request->boolean('hide_price');
     
         // تحديث بيانات الغرفة
         

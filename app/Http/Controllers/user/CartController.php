@@ -22,7 +22,11 @@ class CartController extends Controller
 
     public function add(Request $request, CartService $cart)
     {
-        $cart->add($request->room_id, $request->qty ?? 1);
+        try {
+            $cart->add((int) $request->room_id, max(1, (int) ($request->qty ?? 1)));
+        } catch (\DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
         return redirect()
         ->route('cart.index')
         ->with('success', 'تمت الإضافة إلى السلة');

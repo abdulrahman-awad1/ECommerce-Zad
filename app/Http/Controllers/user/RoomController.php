@@ -39,15 +39,18 @@ class RoomController extends Controller
     {
         $q = $request->q;
 
-        $rooms = Room::where('room_name', 'like', "%{$q}%")
-            ->orWhere('description', 'like', "%{$q}%")
+        $rooms = Room::where('is_published', true)
+            ->where(fn ($query) => $query
+                ->where('room_name', 'like', "%{$q}%")
+                ->orWhere('description', 'like', "%{$q}%"))
+            ->with('images')
             ->limit(10)
             ->get()
             ->map(fn($room) => [
                 'id' => $room->id,
                 'name' => $room->room_name,
                 'description' => $room->description,
-                'price' => number_format($room->price),
+                'price' => $room->has_price ? number_format((float) $room->price) : null,
                 'image' => $room->images->count()
                     ? asset('images/uploads/' . $room->images->first()->image_path)
                     : null,

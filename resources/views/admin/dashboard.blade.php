@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة الإدارة | زاد للأثاث</title>
+    <title>لوحة الإدارة | {{ config('store.name_main') }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -242,7 +242,7 @@
 <body>
 
     <div class="sidebar">
-        <div class="logo">زاد <span>للأثاث</span></div>
+        <div class="logo">{{ config('store.name_main') }} <span>{{ config('store.name_suffix') }}</span></div>
         
         <nav>
             <a href="{{ route('home') }}" class="nav-link active">

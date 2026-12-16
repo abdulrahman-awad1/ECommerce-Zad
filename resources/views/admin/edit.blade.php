@@ -3,10 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تعديل الغرفة | لوحة تحكم الفرش الذهبي</title>
+    <title>تعديل الغرفة | لوحة تحكم {{ config('store.name_main') }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin_edit.css') }}?v={{ time() }}">
+    <style>
+        .hide-price-box {
+            display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; margin: 10px 0 0;
+            border: 1px dashed #C8A461; border-radius: 8px; background: rgba(200, 164, 97, .08); cursor: pointer;
+        }
+        .hide-price-box input { width: 18px !important; height: 18px; margin-top: 3px; accent-color: #A9822F; flex-shrink: 0; }
+        .hide-price-box strong { display: block; }
+        .hide-price-box small { color: #777; }
+    </style>
 
     
     
@@ -38,15 +47,14 @@
             <div class="form-group">
                 <label>التصنيف:</label>
                 <select name="category_id">
-                    <option value="1" {{ $room->category_id == 1 ? 'selected' : '' }}>غرف نوم</option>
-                    <option value="2" {{ $room->category_id == 2 ? 'selected' : '' }}>غرف اطفال</option>
-                    <option value="3" {{ $room->category_id == 3 ? 'selected' : '' }}>صالون</option>
-                    <option value="4" {{ $room->category_id == 4 ? 'selected' : '' }}>سفرة</option>
+                    @foreach(\App\Models\Category::orderBy('name')->get() as $category)
+                        <option value="{{ $category->id }}" {{ old('category_id', $room->category_id) == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="form-group">
-                <label>السعر (ج.م):</label>
-                <input type="number" name="price" value="{{ old('price', $room->price) }}" required>
+                <label>السعر (ج.م): <small style="font-weight: 400; color: #888;">(اختياري)</small></label>
+                <input type="number" name="price" value="{{ old('price', $room->price) }}" min="0" step="0.01" placeholder="سيبه فاضي لو المنتج من غير سعر">
             </div>
             <div class="form-group">
                 <label>كود الغرفة:</label>
@@ -54,7 +62,7 @@
             </div>
             <div class="form-group">
                 <label>الخصم (ج.م):</label>
-                <input type="number" name="discount" value="{{ old('discount', $room->discount) }}" required>
+                <input type="number" name="discount" value="{{ old('discount', $room->discount) }}" min="0" step="0.01">
             </div>
         </div>
 
@@ -84,12 +92,20 @@
             <input type="file" name="images[]" multiple accept="image/*">
         </div>
 
+        <label class="hide-price-box" for="hide_price">
+            <input type="checkbox" id="hide_price" name="hide_price" value="1" {{ old('hide_price', $room->hide_price) ? 'checked' : '' }}>
+            <span>
+                <strong>إخفاء السعر عن العملاء</strong>
+                <small>المنتج هيظهر في الموقع بـ "السعر عند الاستفسار" وزرار واتساب بدل "أضف للسلة". السعر اللي هتكتبه (لو فيه) بيفضل محفوظ هنا.</small>
+            </span>
+        </label>
+
         <div style="display: flex; gap: 20px; margin: 20px 0;">
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                <input type="checkbox" name="is_published" {{ $room->is_published ? 'checked' : '' }} style="width: auto;"> نشر المنتج
+                <input type="checkbox" name="is_published" value="1" {{ $room->is_published ? 'checked' : '' }} style="width: auto;"> نشر المنتج
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                <input type="checkbox" name="is_featured" {{ $room->is_featured ? 'checked' : '' }} style="width: auto;"> منتج مميز
+                <input type="checkbox" name="is_featured" value="1" {{ $room->is_featured ? 'checked' : '' }} style="width: auto;"> منتج مميز
             </label>
         </div>
 

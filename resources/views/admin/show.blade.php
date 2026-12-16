@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عرض تفاصيل: {{ $room->room_name }} | لوحة تحكم الفرش الذهبي</title>
+    <title>عرض تفاصيل: {{ $room->room_name }} | لوحة تحكم {{ config('store.name_main') }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
@@ -117,13 +117,22 @@
                 
                 <div class="detail-row">
                     <span class="detail-label">السعر الأصلي:</span>
-                    <span class="detail-value">{{ number_format($room->price, 2) }} ج.م</span>
+                    <span class="detail-value">
+                        @if($room->price === null)
+                            بدون سعر
+                        @else
+                            {{ number_format((float) $room->price, 2) }} ج.م
+                        @endif
+                        @if($room->hide_price || $room->price === null)
+                            <br><small style="color: #A9822F;"><i class="fas fa-eye-slash"></i> بيظهر للعملاء: السعر عند الاستفسار</small>
+                        @endif
+                    </span>
                 </div>
                 
                 <div class="detail-row">
                     <span class="detail-label">الخصم:</span>
                     <span class="detail-value" style="color: var(--color-danger);">
-                        {{ number_format($room->discount, 2) }} ج.م
+                        {{ number_format((float) $room->discount, 2) }} ج.م
                     </span>
                 </div>
                 
