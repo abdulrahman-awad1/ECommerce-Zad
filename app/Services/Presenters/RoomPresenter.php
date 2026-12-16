@@ -21,6 +21,8 @@ class RoomPresenter
             'room_name' => $room->room_name,
             'description' => $room->description,
             'is_featured' => $room->is_featured,
+            'category_id' => $room->category_id,
+            'category_name' => $room->category->name ?? null,
             'images' => $room->images, 
             'image_url' => $this->mainImage($room),
             'formatted_price' => $pricing['price'],

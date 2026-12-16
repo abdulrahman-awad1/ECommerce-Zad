@@ -26,25 +26,25 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-       
+
     if (config('app.env') === 'production') {
-        URL::forceScheme('https');
+        URL::forceScheme('http');
     }
-   
-        
-        
+
+
+
         View::composer('*', function ($view) {
             $cartService = app(\App\Services\CartService::class);
-        
+
             $items = $cartService->items();
-        
+
             $view->with([
                 'cartItems' => $items,
                 'cartCount' => $items->sum('quantity'),
                 'cartTotal' => $items->sum(fn ($item) => $item->room->price * $item->quantity),
             ]);
         });
-        
+
 
         View::composer('*', function ($view) {
             if (auth()->check()) {
@@ -59,6 +59,6 @@ class AppServiceProvider extends ServiceProvider
                 ]);
             }
         });
-        
+
     }
 }
