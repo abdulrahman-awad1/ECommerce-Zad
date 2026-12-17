@@ -25,8 +25,7 @@
                 @foreach($items as $item)
                     @continue(!$item->room)
                     @php
-                        $img = $item->room->images->first();
-                        $src = $img ? asset('images/uploads/' . ltrim($img->image_path, '/')) : asset('images/logo-full.jpg');
+                        $src = $item->room->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl();
                     @endphp
                     <div class="c-item">
                         <a href="{{ route('show_room', $item->room->id) }}" class="c-item__img"><img src="{{ $src }}" alt="{{ $item->room->room_name }}" loading="lazy"></a>

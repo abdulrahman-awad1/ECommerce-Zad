@@ -208,13 +208,7 @@
                     <tr>
                         <td>
                             @if($room->images && $room->images->count())
-                                @php
-                                    $path = $room->images->first()->image_path;
-                                    if (!\Illuminate\Support\Str::startsWith($path, ['http', '/'])) {
-                                        $path = asset('images/uploads/' . $path);
-                                    }
-                                @endphp
-                                <img src="{{ $path }}" class="product-img" alt="صورة الغرفة">
+                                <img src="{{ $room->images->first()->thumb_url }}" loading="lazy" class="product-img" alt="صورة الغرفة">
                             @else
                                 <img src="https://via.placeholder.com/60x60?text=No+Image" class="product-img" alt="لا توجد صورة">
                             @endif

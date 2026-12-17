@@ -2,16 +2,14 @@
     $brand     = config('store.name_main') . ' ' . config('store.name_suffix');
     $waLink    = 'https://wa.me/' . config('store.whatsapp');
     $isActive  = fn (...$names) => request()->routeIs(...$names) ? 'is-active' : '';
-    $roomImage = function ($room) {
-        $img = $room?->images?->first();
-        return $img ? asset('images/uploads/' . ltrim($img->image_path, '/')) : asset('images/logo-full.jpg');
-    };
+    $roomImage = fn ($room) => $room?->images?->first()?->thumb_url ?? \App\Models\Image::placeholderUrl();
     $openAuth  = old('auth_form') ?: ($errors->hasAny(['email', 'password', 'name']) && ! request()->routeIs('checkout.*', 'order.*') ? 'login' : null);
 @endphp
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>@yield('title', $brand) | {{ $brand }}</title>
     <meta name="description" content="@yield('description', config('store.tagline'))">

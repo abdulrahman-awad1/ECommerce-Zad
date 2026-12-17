@@ -469,7 +469,7 @@
                         
                         <div class="form-group">
                             <label for="images">اختر الصور:</label>
-                             <input type="file" id="images" name="images[]" accept="image/*" multiple required style="display: none;">
+                             <input type="file" id="images" name="images[]" accept="image/jpeg,image/png,image/webp" multiple required style="display: none;">
                             
                             <div class="image-upload-area" onclick="document.getElementById('images').click()">
                                 <i class="fas fa-upload"></i>
@@ -540,5 +540,6 @@
         sync();
     })();
 </script>
+@include('admin.partials.upload-guard')
 </body>
 </html>

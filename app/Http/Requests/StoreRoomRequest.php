@@ -17,8 +17,8 @@ class StoreRoomRequest extends FormRequest
             'hide_price' => 'nullable',
             'is_featured' => 'nullable|string',
             'is_published'=> 'nullable|string',
-            'images' => 'required|array',
-            'images.*' => 'image'
+            'images' => 'required|array|max:' . config('images.max_files'),
+            'images.*' => 'image|mimes:' . implode(',', config('images.allowed_mimes')) . '|max:' . config('images.max_upload_kb')
         ];
     }
 }

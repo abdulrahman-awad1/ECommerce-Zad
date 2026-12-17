@@ -6,8 +6,8 @@
     $images   = collect($room->images ?? []);
     $img1     = $images->get(0);
     $img2     = $images->get(1);
-    $src1     = $room->image_url ?? ($img1 ? asset('images/uploads/' . ltrim($img1->image_path, '/')) : asset('images/logo-full.jpg'));
-    $src2     = $img2 ? asset('images/uploads/' . ltrim($img2->image_path, '/')) : null;
+    // الكارت صغير، فبنعرض النسخة الصغيرة. srcset بيسيب للمتصفح يختار الكبيرة لو الشاشة محتاجة.
+    $sizes    = '(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 300px';
 
     $hasPrice = (bool) ($room->has_price ?? true);
 
@@ -29,9 +29,13 @@
 <article class="p-card" data-reveal>
   <div class="p-card__frame">
     <a href="{{ $url }}" class="p-card__media" aria-label="{{ $room->room_name }}">
-        <img src="{{ $src1 }}" alt="{{ $room->room_name }}" loading="lazy" class="p-card__img">
-        @if($src2)
-            <img src="{{ $src2 }}" alt="" loading="lazy" class="p-card__img p-card__img--alt">
+        <img src="{{ $img1?->thumb_url ?? \App\Models\Image::placeholderUrl() }}"
+             @if($img1?->srcset) srcset="{{ $img1->srcset }}" sizes="{{ $sizes }}" @endif
+             alt="{{ $room->room_name }}" loading="lazy" decoding="async" class="p-card__img">
+        @if($img2)
+            <img src="{{ $img2->thumb_url }}"
+                 @if($img2->srcset) srcset="{{ $img2->srcset }}" sizes="{{ $sizes }}" @endif
+                 alt="" loading="lazy" decoding="async" class="p-card__img p-card__img--alt">
         @endif
         <span class="p-card__badges">
             @if($percent)<span class="tag tag--gold">-{{ $percent }}%</span>@endif

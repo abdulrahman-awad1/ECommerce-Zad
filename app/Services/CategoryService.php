@@ -18,14 +18,15 @@ class CategoryService
         return $category->rooms()
             ->where('is_published', true)
             ->with(['images','category'])
-            ->get();
+            ->latest()
+            ->paginate((int) config('store.per_page', 24));
     }
 
     public function formattedRooms(Category $category)
     {
         $rooms = $this->roomsByCategory($category);
 
-        return $rooms->map(function ($room) {
+        return $rooms->through(function ($room) {
             $pricing = $this->pricingService->format($room);
             
             return $this->presenter->present($room, $pricing);

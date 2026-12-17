@@ -63,8 +63,7 @@
                     <div class="order__body">
                         @foreach($order->items as $item)
                             @php
-                                $img = $item->room?->images?->first();
-                                $src = $img ? asset('images/uploads/' . ltrim($img->image_path, '/')) : asset('images/logo-full.jpg');
+                                $src = $item->room?->images?->first()?->thumb_url ?? ($item->room_image ?: \App\Models\Image::placeholderUrl());
                             @endphp
                             <div class="order__item">
                                 <img src="{{ $src }}" alt="" loading="lazy">

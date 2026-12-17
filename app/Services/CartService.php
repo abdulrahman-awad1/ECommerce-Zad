@@ -43,9 +43,7 @@ class CartService
                 'quantity' => $item->quantity,
                 'price' => $room->price,
                 'subtotal' => $room->price * $item->quantity,
-                'image' => $room->images->first()
-                    ? asset('images/uploads/' . $room->images->first()->image_path)
-                    : asset('images/no-image.jpg'),
+                'image' => $room->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl(),
             ];
         });
     }

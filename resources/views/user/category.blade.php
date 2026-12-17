@@ -11,18 +11,19 @@
             <span>{{ $category_name }}</span>
         </nav>
         <h1>{{ $category_name }}</h1>
-        <p>{{ $rooms->count() }} منتج في القسم ده</p>
+        <p>{{ $rooms->total() }} منتج في القسم ده</p>
     </div>
 </section>
 
 <section class="section section--tight">
     <div class="container">
         @if($rooms->count())
-            <div class="grid-products">
+            <div class="grid-products" data-products-grid>
                 @foreach($rooms as $room)
                     @include('user.partials.room-card', ['room' => $room])
                 @endforeach
             </div>
+            @include('user.partials.pagination', ['paginator' => $rooms])
         @else
             <div class="empty-state">
                 <span class="empty-state__icon"><i class="fa-solid fa-couch"></i></span>

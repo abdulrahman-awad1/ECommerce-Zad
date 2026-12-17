@@ -78,7 +78,7 @@
         {{-- المنتجات --}}
         <div>
             <div class="toolbar">
-                <span class="toolbar__count"><strong>{{ $rooms->count() }}</strong> منتج</span>
+                <span class="toolbar__count"><strong>{{ $rooms->total() }}</strong> منتج</span>
                 <div class="toolbar__right">
                     <button type="button" class="btn btn--ghost-dark btn--sm filters-toggle" data-open="filters">
                         <i class="fa-solid fa-sliders"></i> فلترة @if($activeCount)<span class="tag tag--gold" style="padding: 1px 8px;">{{ $activeCount }}</span>@endif
@@ -93,11 +93,12 @@
             </div>
 
             @if($rooms->count())
-                <div class="grid-products">
+                <div class="grid-products" data-products-grid>
                     @foreach($rooms as $room)
                         @include('user.partials.room-card', ['room' => $room])
                     @endforeach
                 </div>
+                @include('user.partials.pagination', ['paginator' => $rooms])
             @else
                 <div class="empty-state">
                     <span class="empty-state__icon"><i class="fa-solid fa-magnifying-glass"></i></span>

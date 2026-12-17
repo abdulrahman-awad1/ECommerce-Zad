@@ -25,6 +25,7 @@ class RoomPresenter
             'category_name' => $room->category->name ?? null,
             'images' => $room->images, 
             'image_url' => $this->mainImage($room),
+            'thumb_url' => $room->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl(),
             'has_price' => $pricing['has_price'],
             'formatted_price' => $pricing['price'],
             'old_price' => $pricing['old_price'],
@@ -35,12 +36,7 @@ class RoomPresenter
 
     public function mainImage($room): string
     {
-        if ($room->images && $room->images->count()) {
-            return asset('images/uploads/' . $room->images->first()->image_path);
-        }
-
-        return asset('images/logo-full.jpg');
-    
+        return $room->images->first()?->url ?? \App\Models\Image::placeholderUrl();
     }
 
 }

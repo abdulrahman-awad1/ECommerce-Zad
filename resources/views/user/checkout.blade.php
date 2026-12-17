@@ -91,8 +91,7 @@
                 @foreach($items as $item)
                     @continue(!$item->room)
                     @php
-                        $img = $item->room->images->first();
-                        $src = $img ? asset('images/uploads/' . ltrim($img->image_path, '/')) : asset('images/logo-full.jpg');
+                        $src = $item->room->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl();
                     @endphp
                     <div class="s-item">
                         <span class="s-item__img"><img src="{{ $src }}" alt="" loading="lazy"><span class="s-item__qty">{{ $item->quantity }}</span></span>

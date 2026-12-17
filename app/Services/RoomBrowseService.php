@@ -32,7 +32,7 @@ class RoomBrowseService
             default      => $query->latest()
         };
 
-        return $query->get();
+        return $query->paginate((int) config('store.per_page', 24))->withQueryString();
     }
 
     public function categories()

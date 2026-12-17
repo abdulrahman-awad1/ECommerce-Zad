@@ -10,7 +10,8 @@
 {{-- ============ الهيرو ============ --}}
 <section class="hero">
     <div class="hero__bg">
-        <img src="{{ asset('images/Gemini_Generated_Image_inuhawinuhawinuh.png') }}" alt="" fetchpriority="high">
+        {{-- 35KB بدل 1.2MB (PNG الأصلي) --}}
+        <img src="{{ asset('images/hero.webp') }}" alt="" fetchpriority="high" decoding="async" width="1024" height="1024">
     </div>
     <div class="container">
         <div class="hero__content">

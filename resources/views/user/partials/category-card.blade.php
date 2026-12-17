@@ -6,12 +6,14 @@
         ->with('images')
         ->latest()
         ->first();
-    $coverSrc = $cover ? asset('images/uploads/' . ltrim($cover->images->first()->image_path, '/')) : null;
+    $coverImg = $cover?->images->first();
     $roomsCount = \App\Models\Room::where('category_id', $category->id)->where('is_published', true)->count();
 @endphp
-<a href="{{ route('categories.show', $category->id) }}" class="cat-card {{ $coverSrc ? '' : 'cat-card--placeholder' }}" data-reveal>
-    @if($coverSrc)
-        <img src="{{ $coverSrc }}" alt="{{ $category->name }}" loading="lazy">
+<a href="{{ route('categories.show', $category->id) }}" class="cat-card {{ $coverImg ? '' : 'cat-card--placeholder' }}" data-reveal>
+    @if($coverImg)
+        <img src="{{ $coverImg->thumb_url }}"
+             @if($coverImg->srcset) srcset="{{ $coverImg->srcset }}" sizes="(max-width: 640px) 50vw, 320px" @endif
+             alt="{{ $category->name }}" loading="lazy" decoding="async">
     @else
         <img src="{{ asset('images/logo.png') }}" alt="" class="cat-card__mark">
     @endif

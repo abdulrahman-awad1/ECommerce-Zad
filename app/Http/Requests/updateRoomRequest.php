@@ -17,8 +17,8 @@ class UpdateRoomRequest  extends FormRequest
             'hide_price' => 'nullable',
             'is_featured' => 'sometimes|boolean',
             'is_published'=> 'sometimes|boolean',
-            'images' => 'nullable|array',
-            'images.*' => 'image'
+            'images' => 'nullable|array|max:' . config('images.max_files'),
+            'images.*' => 'image|mimes:' . implode(',', config('images.allowed_mimes')) . '|max:' . config('images.max_upload_kb')
         ];
     }
 }

@@ -1,9 +1,9 @@
 @extends('layouts.master')
 
 @php
-    $images = collect($room->images ?? []);
-    $srcs   = $images->map(fn ($img) => asset('images/uploads/' . ltrim($img->image_path, '/')))->values();
-    if ($srcs->isEmpty()) { $srcs = collect([$room->image_url ?? asset('images/logo-full.jpg')]); }
+    $images = collect($room->images ?? [])->values();
+    $first  = $images->first();
+    $mainSrc = $first?->url ?? \App\Models\Image::placeholderUrl();
     $hasPrice = (bool) $room->has_price;
     $waText = ($hasPrice ? 'مرحباً، أستفسر عن: ' : 'مرحباً، أستفسر عن سعر: ') . $room->room_name . ' — ' . route('show_room', $room->id);
     $waLink = 'https://wa.me/' . config('store.whatsapp') . '?text=' . urlencode($waText);
@@ -30,18 +30,19 @@
         {{-- الصور --}}
         <div class="gallery" data-gallery>
             <div class="gallery__main">
-                <img src="{{ $srcs->first() }}" alt="{{ $room->room_name }}" id="mainRoomImage">
-                @if($srcs->count() > 1)
+                <img src="{{ $mainSrc }}" alt="{{ $room->room_name }}" id="mainRoomImage" fetchpriority="high" decoding="async"
+                     @if($first?->width) width="{{ $first->width }}" height="{{ $first->height }}" @endif>
+                @if($images->count() > 1)
                     <button type="button" class="gallery__nav gallery__nav--prev" aria-label="الصورة السابقة"><i class="fa-solid fa-chevron-right"></i></button>
                     <button type="button" class="gallery__nav gallery__nav--next" aria-label="الصورة التالية"><i class="fa-solid fa-chevron-left"></i></button>
-                    <span class="gallery__count" dir="ltr">1 / {{ $srcs->count() }}</span>
+                    <span class="gallery__count" dir="ltr">1 / {{ $images->count() }}</span>
                 @endif
             </div>
-            @if($srcs->count() > 1)
+            @if($images->count() > 1)
                 <div class="gallery__thumbs">
-                    @foreach($srcs as $i => $src)
-                        <button type="button" class="gallery__thumb {{ $i === 0 ? 'is-active' : '' }}" data-src="{{ $src }}" aria-label="صورة {{ $i + 1 }}">
-                            <img src="{{ $src }}" alt="" loading="lazy">
+                    @foreach($images as $i => $img)
+                        <button type="button" class="gallery__thumb {{ $i === 0 ? 'is-active' : '' }}" data-src="{{ $img->url }}" aria-label="صورة {{ $i + 1 }}">
+                            <img src="{{ $img->thumb_url }}" alt="" loading="lazy" decoding="async">
                         </button>
                     @endforeach
                 </div>

@@ -10,18 +10,30 @@ use App\Models\Room;
 
 class RoomService
 {
-    public function __construct(private RoomQuery $query) {}
+    public function __construct(
+        private RoomQuery $query,
+        private ImageService $images,
+    ) {}
 
     public function homeData(): array
     {
-        $rooms = $this->query
+        // بنجيب اللي هيتعرض بس، مش كل المنتجات
+        $latest = $this->query
             ->withRelations($this->query->published())
             ->latest()
+            ->limit(8)
+            ->get();
+
+        $featured = $this->query
+            ->withRelations($this->query->published())
+            ->where('is_featured', true)
+            ->latest()
+            ->limit(4)
             ->get();
 
         return [
-            'latestRooms'   => $this->present($rooms->take(4)),
-            'featuredRooms' => $this->present( $rooms->where('is_featured', true)->take(4)),
+            'latestRooms'   => $this->present($latest),
+            'featuredRooms' => $this->present($featured),
             'categories'    => Category::all(),
         ];
     }
@@ -37,13 +49,7 @@ class RoomService
 
     public function mainImage($room): string
     {
-        $image = $room->images->first();
-
-        if (!$image) {
-            return asset('images/no-image.jpg');
-        }
-
-        return asset('storage/'.$image->image_path);
+        return $room->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl();
     }
 
     public function create(array $data): Room
@@ -78,8 +84,9 @@ class RoomService
 
     public function delete(Room $room): void
     {
+        // بنمسح ملفات الصور من السيرفر كمان، مش بس السطور من قاعدة البيانات
         foreach ($room->images as $image) {
-            $image->delete();
+            $this->images->delete($image);
         }
 
         $room->delete();

@@ -43,9 +43,8 @@ class CheckoutService
                     'order_id' => $order->id,
                     'room_id' => $item->room_id,
                     'room_name' => $item->room->room_name,
-                    'room_image' => ($item && $item->images && $item->images->first())
-    ? asset('images/uploads/' . $item->images->first()->image_path)
-    : asset('images/no-image.jpg'),
+                    // صورة المنتج وقت الطلب (النسخة الصغيرة)
+                    'room_image' => $item->room->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl(),
 
                     'price' => $item->room->price,
                     'quantity' => $item->quantity,

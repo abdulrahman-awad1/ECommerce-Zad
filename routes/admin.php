@@ -15,7 +15,7 @@ Route::post('rooms.store',[RoomController::class,'store'])->middleware('admin')-
 Route::get('/rooms/{room}/edit', [RoomController::class, 'edit'])->middleware('admin')->name('rooms.edit');
 Route::put('/rooms/{room}', [RoomController::class, 'update'])->middleware('admin')->name('rooms.update');
 Route::delete('/room/{room}', [RoomController::class, 'destroy'])->middleware('admin')->name('rooms.destroy');
-Route::delete('/images/{image}', [RoomController::class, 'destroy_image'])->middleware('admin')->name('images.destroy');
+Route::delete('/images/{image}', [RoomController::class, 'destroyImage'])->middleware('admin')->name('images.destroy');
 Route::get('rooms/{room}', [RoomController::class, 'show'])->middleware('admin')->name('rooms.show');
 
 Route::get('/sections/{category}', [adminHomeController::class, 'category'])->middleware('admin')->name('rooms.category');

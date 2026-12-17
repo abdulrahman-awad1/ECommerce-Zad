@@ -44,7 +44,7 @@ return [
     ],
     'string'               => ':attribute لازم يكون نص.',
     'unique'               => ':attribute ده مستخدم قبل كده.',
-    'uploaded'             => 'حصلت مشكلة في رفع :attribute.',
+    'uploaded'             => 'رفع :attribute فشل، غالباً لأن حجمها أكبر من المسموح على السيرفر.',
     'url'                  => 'صيغة :attribute مش صحيحة.',
 
     'custom' => [

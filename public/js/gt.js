@@ -6,6 +6,8 @@
 (function () {
     'use strict';
 
+    document.documentElement.classList.add('js');
+
     const $  = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
     const scrim = $('[data-scrim]');
@@ -259,6 +261,40 @@
             document.body.classList.toggle('sticky-on', on);
         }).observe(buyForm);
     }
+
+    /* ---------- عرض المزيد (تحميل الصفحة الجاية من غير reload) ---------- */
+    document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-load-more]');
+        const grid = $('[data-products-grid]');
+        if (!btn || !grid) return;
+        e.preventDefault();
+        if (btn.classList.contains('is-loading')) return;
+
+        btn.classList.add('is-loading');
+        try {
+            const res = await fetch(btn.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+            if (!res.ok) throw new Error(res.status);
+            const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+
+            const cards = $$('[data-products-grid] > *', doc);
+            cards.forEach(card => {
+                card.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-in'));
+                card.classList.add('is-in');
+                grid.appendChild(document.importNode(card, true));
+            });
+
+            // استبدال شريط الصفحات بالجديد (بيشيل الزرار لو دي آخر صفحة)
+            const nextPager = $('[data-pager]', doc);
+            const pager = btn.closest('[data-pager]');
+            if (nextPager) pager.replaceWith(document.importNode(nextPager, true));
+            else pager.remove();
+
+            // تركيز على أول منتج جديد عشان مستخدمي الكيبورد وقارئ الشاشة
+            grid.children[grid.children.length - cards.length]?.querySelector('a')?.focus({ preventScroll: true });
+        } catch (err) {
+            window.location.href = btn.href; // لو حصل خطأ، نفتح الصفحة الجاية عادي
+        }
+    });
 
     /* ---------- فلاتر المعرض ---------- */
     $$('[data-autosort]').forEach(sel => sel.addEventListener('change', () => sel.form.submit()));

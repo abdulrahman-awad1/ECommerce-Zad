@@ -892,3 +892,21 @@ a.c-card:hover { border-color: var(--gold); transform: translateY(-3px); box-sha
     .modal__body { padding: 0 18px calc(22px + env(safe-area-inset-bottom)); }
     .modal__brand { padding: 24px 20px 50px; }
 }
+
+/* ---------- ترقيم الصفحات ---------- */
+.pager { display: grid; justify-items: center; gap: 16px; margin-top: 48px; }
+.pager__more { min-width: 260px; flex-direction: column; gap: 2px; }
+.pager__more small { font-size: .75rem; font-weight: 400; opacity: .7; }
+.pager__more.is-loading { pointer-events: none; opacity: .7; }
+.pager__more.is-loading::after { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: spin .8s linear infinite; }
+.pager__links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.pager__btn {
+    min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px; display: inline-grid; place-items: center;
+    border: 1px solid var(--line); background: var(--paper); font-weight: 600; font-size: .9rem; transition: all .2s;
+}
+a.pager__btn:hover { border-color: var(--gold); color: var(--gold-text); }
+.pager__btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--gold-2); }
+.pager__btn.is-disabled { opacity: .35; }
+.pager__info { color: var(--muted); font-size: .85rem; }
+.js .pager__links { display: none; }   /* مع الجافاسكريبت بيكفي زرار "عرض المزيد" */
+@keyframes spin { to { transform: rotate(360deg); } }

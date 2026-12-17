@@ -12,11 +12,11 @@ class RoomController extends Controller
 {
     public function index(Request $request, RoomBrowseService $service, RoomPresenter $presenter)
     {
-        // 1. جلب الغرف المفلترة
+        // 1. جلب الغرف المفلترة (مقسّمة صفحات)
         $rooms = $service->filter($request->all());
 
-        // 2. تحويل كل غرفة باستخدام Presenter
-        $rooms = $rooms->map(fn($room) => $presenter->present($room));
+        // 2. تحويل كل غرفة باستخدام Presenter (مع الاحتفاظ ببيانات الصفحات)
+        $rooms->through(fn ($room) => $presenter->present($room));
 
         return view('user.all_rooms', [
             'rooms' => $rooms,
@@ -51,9 +51,7 @@ class RoomController extends Controller
                 'name' => $room->room_name,
                 'description' => $room->description,
                 'price' => $room->has_price ? number_format((float) $room->price) : null,
-                'image' => $room->images->count()
-                    ? asset('images/uploads/' . $room->images->first()->image_path)
-                    : null,
+                'image' => $room->images->first()?->thumb_url,
                 'url' => route('show_room', $room->id),
             ]);
 

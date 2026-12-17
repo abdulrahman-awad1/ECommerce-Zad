@@ -77,7 +77,7 @@
             <div class="current-images">
             @foreach($room->images as $image)
             <div class="image-wrapper" id="image-{{ $image->id }}">
-                <img src="{{ asset('images/uploads/' . $image->image_path) }}" alt="صورة">
+                <img src="{{ $image->thumb_url }}" alt="صورة" loading="lazy">
                 <input type="checkbox" name="delete_images[]" value="{{ $image->id }}" class="delete-checkbox" style="display:none;">
                 
                 <button type="button" class="delete-image-btn"
@@ -89,7 +89,9 @@
 
         <div class="form-group">
             <label>إضافة صور جديدة (سيتم إضافتها للصور الحالية):</label>
-            <input type="file" name="images[]" multiple accept="image/*">
+            <input type="file" name="images[]" multiple accept="image/jpeg,image/png,image/webp">
+            @error('images') <p class="error">{{ $message }}</p> @enderror
+            @error('images.*') <p class="error">{{ $message }}</p> @enderror
         </div>
 
         <label class="hide-price-box" for="hide_price">
@@ -136,5 +138,6 @@
     }
 </script>
 
+@include('admin.partials.upload-guard')
 </body>
 </html>

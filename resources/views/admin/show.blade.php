@@ -165,10 +165,9 @@
                 <h2><i class="fas fa-images"></i> صور المنتج ({{ $room->images->count() }})</h2>
                 <div class="image-gallery">
                     @forelse($room->images as $image)
-                        @php
-                            $path = asset('images/uploads/' . $image->image_path);
-                        @endphp
-                        <img src="{{ $path }}" alt="صورة رقم {{ $loop->iteration }}">
+                        <a href="{{ $image->url }}" target="_blank" rel="noopener">
+                            <img src="{{ $image->thumb_url }}" alt="صورة رقم {{ $loop->iteration }}" loading="lazy">
+                        </a>
                     @empty
                         <p style="color: #999;">لا توجد صور مضافة لهذا المنتج.</p>
                     @endforelse

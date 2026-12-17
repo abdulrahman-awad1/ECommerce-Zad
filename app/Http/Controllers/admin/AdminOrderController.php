@@ -46,7 +46,7 @@ class AdminOrderController extends Controller
         // 3. تجهيز العناصر المطلوبة
         $order_items = $order->items->map(function ($item) {
             return [
-                'image'              => ($item->room && $item->room->images->first()) ? asset('images/uploads/' . $item->room->images->first()->image_path) : asset('images/no-image.jpg'),
+                'image'              => $item->room?->images->first()?->thumb_url ?? \App\Models\Image::placeholderUrl(),
                 'name'               => $item->room->room_name ?? 'منتج غير متوفر',
                 'sku'                => $item->room->sku ?? 'N/A',
                 'price_formatted'    => number_format($item->price),
